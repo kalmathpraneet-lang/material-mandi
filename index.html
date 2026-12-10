@@ -456,6 +456,7 @@
     // 1. BELAGAVI + ALL-KARNATAKA LOCATIONS
     // =========================================================================
     const KARNATAKA_LOCATIONS = [
+      // Belagavi City & Industrial Estates (Launch Hub)
       { label: 'Belagavi — Tilakwadi', district: 'Belagavi', region: 'Belagavi City' },
       { label: 'Belagavi — Udyambag', district: 'Belagavi', region: 'Industrial Estate' },
       { label: 'Belagavi — Hindwadi', district: 'Belagavi', region: 'Belagavi City' },
@@ -477,6 +478,7 @@
       { label: 'Belagavi — Peeranwadi', district: 'Belagavi', region: 'Belagavi South' },
       { label: 'Belagavi — Machhe', district: 'Belagavi', region: 'Belagavi South' },
       { label: 'Belagavi — Sambra (Airport Rd)', district: 'Belagavi', region: 'Belagavi East' },
+      // Belagavi District Taluks
       { label: 'Gokak — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
       { label: 'Chikkodi — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
       { label: 'Athani — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
@@ -488,14 +490,73 @@
       { label: 'Ramdurg — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
       { label: 'Raybag — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
       { label: 'Kittur — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      // All Other Karnataka Districts & Major Cities
       { label: 'Bengaluru — Indiranagar', district: 'Bengaluru Urban', region: 'South Karnataka' },
       { label: 'Bengaluru — Whitefield', district: 'Bengaluru Urban', region: 'South Karnataka' },
+      { label: 'Bengaluru — Yelahanka', district: 'Bengaluru Urban', region: 'South Karnataka' },
+      { label: 'Bengaluru — Electronic City', district: 'Bengaluru Urban', region: 'South Karnataka' },
+      { label: 'Bengaluru — Jayanagar', district: 'Bengaluru Urban', region: 'South Karnataka' },
+      { label: 'Devanahalli — Bengaluru Rural', district: 'Bengaluru Rural', region: 'South Karnataka' },
+      { label: 'Doddaballapura — Bengaluru Rural', district: 'Bengaluru Rural', region: 'South Karnataka' },
+      { label: 'Hoskote — Bengaluru Rural', district: 'Bengaluru Rural', region: 'South Karnataka' },
       { label: 'Mysuru — Vijayanagar', district: 'Mysuru', region: 'Old Mysuru' },
+      { label: 'Mysuru — Hebbal Industrial', district: 'Mysuru', region: 'Old Mysuru' },
       { label: 'Mangaluru — Bejai', district: 'Dakshina Kannada', region: 'Coastal Karnataka' },
-      { label: 'Hubballi — Vidyanagar', district: 'Dharwad', region: 'North Karnataka' },
+      { label: 'Mangaluru — Baikampady', district: 'Dakshina Kannada', region: 'Coastal Karnataka' },
+      { label: 'Puttur — Dakshina Kannada', district: 'Dakshina Kannada', region: 'Coastal Karnataka' },
+      { label: 'Hubballi — Vidyanagar', district: 'Dharwad', region: 'Kittur Karnataka' },
+      { label: 'Hubballi — Gokul Road', district: 'Dharwad', region: 'Kittur Karnataka' },
+      { label: 'Dharwad — Sapthapur', district: 'Dharwad', region: 'Kittur Karnataka' },
       { label: 'Kalaburagi — Sedam Road', district: 'Kalaburagi', region: 'Kalyana Karnataka' },
+      { label: 'Kalaburagi — Super Market', district: 'Kalaburagi', region: 'Kalyana Karnataka' },
       { label: 'Ballari — Cantonment', district: 'Ballari', region: 'Kalyana Karnataka' },
-      { label: 'Shivamogga — Vinoba Nagar', district: 'Shivamogga', region: 'Malnad' }
+      { label: 'Ballari — Toranagallu', district: 'Ballari', region: 'Kalyana Karnataka' },
+      { label: 'Hosapete — Vijayanagara', district: 'Vijayanagara', region: 'Kalyana Karnataka' },
+      { label: 'Shivamogga — Vinoba Nagar', district: 'Shivamogga', region: 'Malnad' },
+      { label: 'Bhadravati — Shivamogga', district: 'Shivamogga', region: 'Malnad' },
+      { label: 'Tumakuru — B.H. Road', district: 'Tumakuru', region: 'Central Karnataka' },
+      { label: 'Tiptur — Tumakuru', district: 'Tumakuru', region: 'Central Karnataka' },
+      { label: 'Davanagere — Vidyanagar', district: 'Davanagere', region: 'Central Karnataka' },
+      { label: 'Harihar — Davanagere', district: 'Davanagere', region: 'Central Karnataka' },
+      { label: 'Vijayapura — BLDE Road', district: 'Vijayapura', region: 'Kittur Karnataka' },
+      { label: 'Indi — Vijayapura', district: 'Vijayapura', region: 'Kittur Karnataka' },
+      { label: 'Bagalkote — Navanagar', district: 'Bagalkote', region: 'Kittur Karnataka' },
+      { label: 'Jamkhandi — Bagalkote', district: 'Bagalkote', region: 'Kittur Karnataka' },
+      { label: 'Mudhol — Bagalkote', district: 'Bagalkote', region: 'Kittur Karnataka' },
+      { label: 'Udupi — Manipal', district: 'Udupi', region: 'Coastal Karnataka' },
+      { label: 'Kundapura — Udupi', district: 'Udupi', region: 'Coastal Karnataka' },
+      { label: 'Karwar — Uttara Kannada', district: 'Uttara Kannada', region: 'Coastal Karnataka' },
+      { label: 'Sirsi — Uttara Kannada', district: 'Uttara Kannada', region: 'Malnad' },
+      { label: 'Dandeli — Uttara Kannada', district: 'Uttara Kannada', region: 'Malnad' },
+      { label: 'Hassan — Salagame Road', district: 'Hassan', region: 'Old Mysuru' },
+      { label: 'Arsikere — Hassan', district: 'Hassan', region: 'Old Mysuru' },
+      { label: 'Mandya — Ashok Nagar', district: 'Mandya', region: 'Old Mysuru' },
+      { label: 'Maddur — Mandya', district: 'Mandya', region: 'Old Mysuru' },
+      { label: 'Raichur — Station Road', district: 'Raichur', region: 'Kalyana Karnataka' },
+      { label: 'Sindhanur — Raichur', district: 'Raichur', region: 'Kalyana Karnataka' },
+      { label: 'Bidar — Gandhi Ganj', district: 'Bidar', region: 'Kalyana Karnataka' },
+      { label: 'Basavakalyan — Bidar', district: 'Bidar', region: 'Kalyana Karnataka' },
+      { label: 'Koppal — Bhagyanagar', district: 'Koppal', region: 'Kalyana Karnataka' },
+      { label: 'Gangavathi — Koppal', district: 'Koppal', region: 'Kalyana Karnataka' },
+      { label: 'Gadag — Betageri', district: 'Gadag', region: 'Kittur Karnataka' },
+      { label: 'Haveri — P.B. Road', district: 'Haveri', region: 'Kittur Karnataka' },
+      { label: 'Ranebennur — Haveri', district: 'Haveri', region: 'Kittur Karnataka' },
+      { label: 'Chitradurga — B.D. Road', district: 'Chitradurga', region: 'Central Karnataka' },
+      { label: 'Hiriyur — Chitradurga', district: 'Chitradurga', region: 'Central Karnataka' },
+      { label: 'Chikkamagaluru — MG Road', district: 'Chikkamagaluru', region: 'Malnad' },
+      { label: 'Kadur — Chikkamagaluru', district: 'Chikkamagaluru', region: 'Malnad' },
+      { label: 'Chikkaballapura — B.B. Road', district: 'Chikkaballapura', region: 'South Karnataka' },
+      { label: 'Chintamani — Chikkaballapura', district: 'Chikkaballapura', region: 'South Karnataka' },
+      { label: 'Kolar — Tekal Road', district: 'Kolar', region: 'South Karnataka' },
+      { label: 'KGF — Robertsonpet', district: 'Kolar', region: 'South Karnataka' },
+      { label: 'Ramanagara — B.M. Road', district: 'Ramanagara', region: 'South Karnataka' },
+      { label: 'Channapatna — Ramanagara', district: 'Ramanagara', region: 'South Karnataka' },
+      { label: 'Chamarajanagara — Main Rd', district: 'Chamarajanagara', region: 'Old Mysuru' },
+      { label: 'Kollegal — Chamarajanagara', district: 'Chamarajanagara', region: 'Old Mysuru' },
+      { label: 'Madikeri — Kodagu', district: 'Kodagu', region: 'Malnad' },
+      { label: 'Kushalnagar — Kodagu', district: 'Kodagu', region: 'Malnad' },
+      { label: 'Yadgir — Station Area', district: 'Yadgir', region: 'Kalyana Karnataka' },
+      { label: 'Shahapur — Yadgir', district: 'Yadgir', region: 'Kalyana Karnataka' }
     ];
 
     const sellLocSelect = document.getElementById('sell-location');
@@ -870,7 +931,7 @@
 
     function showBuyerDropdown(q) {
       const query = (q || '').trim().toLowerCase();
-      const matches = KARNATAKA_LOCATIONS.filter(l => !query || (l.label + ' ' + l.district + ' ' + l.region).toLowerCase().includes(query)).slice(0, 14);
+      const matches = KARNATAKA_LOCATIONS.filter(l => !query || (l.label + ' ' + l.district + ' ' + l.region).toLowerCase().includes(query)).slice(0, 35);
       bLocDrop.innerHTML = matches.map(m => `
         <button type="button" data-loc="${m.label}" class="b-loc-opt w-full flex items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-stone-200 hover:bg-[#E85A1C]/20 hover:text-white">
           <span>${m.label}</span><span class="text-[10px] text-stone-400">${m.region}</span>
