@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Mandi — Belagavi &amp; Karnataka Construction Material Resale</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0d0d0d;
+      color: #141414;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { touch-action: manipulation; }
+    .scene-panel {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .scene-panel {
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene-hidden {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translateY(16px);
+    }
+    .scene-visible {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translateY(0px);
+    }
+    .paper-card {
+      background: rgba(250, 248, 244, 0.93);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      box-shadow: 0 24px 60px rgba(20, 20, 20, 0.14);
+    }
+    .dark-glass {
+      background: rgba(18, 18, 18, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(20,20,20,0.18); border-radius: 99px; }
+    .dark-scroll::-webkit-scrollbar { width: 5px; }
+    .dark-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.22); border-radius: 99px; }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Spatial Construction Material Yard (Background Animation Intact) -->
+  <canvas id="spatial-canvas" class="fixed inset-0 z-0 h-full w-full"></canvas>
+
+  <!-- Minimal Top Header -->
+  <header class="fixed top-0 inset-x-0 z-30 pointer-events-none">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-8 sm:py-3.5">
+      <button id="logo-home-btn" type="button" class="pointer-events-auto flex items-center shrink-0 focus:outline-none">
+        <span id="logo-light" class="block"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 150" class="h-6 sm:h-8 w-auto transition-all duration-500"><g transform="translate(30,20) scale(1.1)"><defs><clipPath id="mm"><path fill="#F5F3EF" d="M4 10H29L50 38L71 10H96V90H73V46L50 76L27 46V90H4Z"/></clipPath></defs><g clip-path="url(#mm)"><rect x="4" y="10" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="31" y="10" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="58" y="10" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="85" y="10" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="-10" y="26.4" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="17" y="26.4" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="44" y="26.4" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="71" y="26.4" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="98" y="26.4" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="4" y="42.8" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="31" y="42.8" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="58" y="42.8" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="85" y="42.8" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="-10" y="59.2" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="17" y="59.2" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="44" y="59.2" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="71" y="59.2" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="98" y="59.2" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="4" y="75.6" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="31" y="75.6" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="58" y="75.6" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="85" y="75.6" width="25" height="14.4" rx="1.5" fill="#F5F3EF"/><rect x="31" y="59.2" width="38" height="14.4" rx="1.5" fill="#F2601D"/></g></g><path fill="#F5F3EF" d="M174.08 96.0V56.88H188.0V59.36Q189.04 58.56 190.24 57.92Q193.76 56.08 198.24 56.08Q202.24 56.08 205.52 57.92Q207.52 59.12 209.04 60.88Q210.56 59.199999999999996 212.72 58.08Q216.48000000000002 56.08 221.28 56.08Q225.84 56.08 229.44 58.0Q233.04 59.92 235.07999999999998 63.56Q237.12 67.2 237.12 72.24V96.0H223.2V73.36Q223.2 70.88 221.68 69.47999999999999Q220.16 68.08 217.92000000000002 68.08Q216.4 68.08 215.16000000000003 68.72Q213.92000000000002 69.36 213.24 70.52000000000001Q212.56 71.68 212.56 73.36V96.0H198.64V73.36Q198.64 70.88 197.12 69.47999999999999Q195.6 68.08 193.36 68.08Q191.76 68.08 190.56 68.72Q189.36 69.36 188.68 70.52000000000001Q188.0 71.68 188.0 73.36V96.0ZM259.52 96.8Q254.08 96.8 249.84 94.16Q245.6 91.52 243.2 86.91999999999999Q240.8 82.32 240.8 76.48Q240.8 70.56 243.2 65.92Q245.6 61.28 249.84 58.68Q254.08 56.08 259.52 56.08Q263.2 56.08 266.24 57.36Q268.16 58.24 269.6 59.44V56.88H283.28000000000003V96.0H269.6V93.36Q268.16 94.56 266.24 95.44Q263.2 96.8 259.52 96.8ZM262.48 84.4Q265.92 84.4 268.04 82.16Q270.16 79.92 270.16 76.4Q270.16 74.08 269.20000000000005 72.32Q268.24 70.56 266.52 69.52000000000001Q264.8 68.48 262.56 68.48Q260.32 68.48 258.6 69.52000000000001Q256.88 70.56 255.88 72.36Q254.88 74.16 254.88 76.4Q254.88 78.72 255.84 80.52Q256.8 82.32 258.56 83.36Q260.32 84.4 262.48 84.4ZM295.59999999999997 96.0V68.48H286.96V56.88H295.59999999999997V40.72H309.52V56.88H318.15999999999997V68.48H309.52V96.0ZM341.59999999999997 96.88Q335.03999999999996 96.88 330.0 94.28Q324.96 91.68 322.08 87.04Q319.2 82.4 319.2 76.4Q319.2 70.48 322.0 65.88Q324.8 61.28 329.64 58.6Q334.48 55.92 340.56 55.92Q346.48 55.92 351.08000000000004 58.44Q355.68 60.96 358.28 65.4Q360.88 69.84 360.88 75.52Q360.88 76.72 360.76 77.96000000000001Q360.64 79.2 360.24 80.8L332.8 80.96Q333.03999999999996 81.52 333.28 82.08Q334.4 84.48 336.48 85.68Q338.56 86.88 341.59999999999997 86.88Q344.48 86.88 346.68 85.91999999999999Q348.88 84.96 350.64 82.96L357.92 90.24Q355.03999999999996 93.52 350.91999999999996 95.19999999999999Q346.8 96.88 341.59999999999997 96.88ZM332.8 71.92 348.0 71.84Q347.84 70.96000000000001 347.52 70.24Q346.64 68.16 344.96 67.03999999999999Q343.28 65.92 340.71999999999997 65.92Q338.08 65.92 336.15999999999997 67.2Q334.24 68.48 333.2 70.8Q332.96 71.36 332.8 71.92ZM364.96 96.0V56.88H378.88V59.36Q382.71999999999997 56.08 388.8 56.08Q391.6 56.08 393.64 56.8Q395.68 57.519999999999996 397.12 59.04L389.04 69.84Q388.4 69.12 387.24 68.68Q386.08 68.24 384.64 68.24Q381.92 68.24 380.4 69.88Q378.88 71.52 378.88 74.72V96.0ZM399.91999999999996 96.0V56.88H413.91999999999996V96.0ZM406.87999999999994 52.32Q403.75999999999993 52.32 401.67999999999995 50.2Q399.59999999999997 48.08 399.59999999999997 44.879999999999995Q399.59999999999997 41.76 401.67999999999995 39.599999999999994Q403.75999999999993 37.44 406.87999999999994 37.44Q410.15999999999997 37.44 412.19999999999993 39.599999999999994Q414.23999999999995 41.76 414.23999999999995 44.879999999999995Q414.23999999999995 48.08 412.19999999999993 50.2Q410.15999999999997 52.32 406.87999999999994 52.32ZM437.12 96.8Q431.68 96.8 427.44000000000005 94.16Q423.20000000000005 91.52 420.80000000000007 86.91999999999999Q418.40000000000003 82.32 418.40000000000003 76.48Q418.40000000000003 70.56 420.80000000000007 65.92Q423.20000000000005 61.28 427.44000000000005 58.68Q431.68 56.08 437.12 56.08Q440.8 56.08 443.84000000000003 57.36Q445.76000000000005 58.24 447.20000000000005 59.44V56.88H460.88000000000005V96.0H447.20000000000005V93.36Q445.76000000000005 94.56 443.84000000000003 95.44Q440.8 96.8 437.12 96.8ZM440.08000000000004 84.4Q443.52000000000004 84.4 445.64000000000004 82.16Q447.76000000000005 79.92 447.76000000000005 76.4Q447.76000000000005 74.08 446.80000000000007 72.32Q445.84000000000003 70.56 444.12 69.52000000000001Q442.40000000000003 68.48 440.16 68.48Q437.92 68.48 436.20000000000005 69.52000000000001Q434.48 70.56 433.48 72.36Q432.48 74.16 432.48 76.4Q432.48 78.72 433.44000000000005 80.52Q434.40000000000003 82.32 436.16 83.36Q437.92 84.4 440.08000000000004 84.4ZM467.84 96.0V37.68H481.76V96.0ZM502.32 96.0V56.88H516.24V59.36Q517.28 58.56 518.48 57.92Q522.0 56.08 526.48 56.08Q530.48 56.08 533.76 57.92Q535.76 59.12 537.28 60.88Q538.8 59.199999999999996 540.96 58.08Q544.72 56.08 549.52 56.08Q554.08 56.08 557.6800000000001 58.0Q561.28 59.92 563.3199999999999 63.56Q565.36 67.2 565.36 72.24V96.0H551.44V73.36Q551.44 70.88 549.9200000000001 69.47999999999999Q548.4 68.08 546.16 68.08Q544.64 68.08 543.4 68.72Q542.16 69.36 541.48 70.52000000000001Q540.8 71.68 540.8 73.36V96.0H526.88V73.36Q526.88 70.88 525.36 69.47999999999999Q523.84 68.08 521.6 68.08Q520.0 68.08 518.8 68.72Q517.6 69.36 516.9200000000001 70.52000000000001Q516.24 71.68 516.24 73.36V96.0ZM587.76 96.8Q582.32 96.8 578.08 94.16Q573.84 91.52 571.44 86.91999999999999Q569.04 82.32 569.04 76.48Q569.04 70.56 571.44 65.92Q573.84 61.28 578.08 58.68Q582.32 56.08 587.76 56.08Q591.44 56.08 594.48 57.36Q596.4 58.24 597.84 59.44V56.88H611.52V96.0H597.84V93.36Q596.4 94.56 594.48 95.44Q591.44 96.8 587.76 96.8ZM590.72 84.4Q594.16 84.4 596.28 82.16Q598.4 79.92 598.4 76.4Q598.4 74.08 597.44 72.32Q596.48 70.56 594.76 69.52000000000001Q593.04 68.48 590.8 68.48Q588.5600000000001 68.48 586.84 69.52000000000001Q585.12 70.56 584.12 72.36Q583.12 74.16 583.12 76.4Q583.12 78.72 584.0799999999999 80.52Q585.04 82.32 586.8 83.36Q588.5600000000001 84.4 590.72 84.4ZM643.8400000000001 96.0V73.92Q643.8400000000001 71.2 642.2400000000001 69.64Q640.6400000000001 68.08 638.1600000000001 68.08Q636.4800000000001 68.08 635.1600000000001 68.8Q633.8400000000001 69.52 633.1200000000001 70.8Q632.4000000000001 72.08 632.4000000000001 73.92V96.0H618.4800000000001V56.88H632.4000000000001V59.44Q633.5200000000001 58.64 634.8000000000001 57.92Q638.4000000000001 56.08 643.0400000000001 56.08Q647.2800000000001 56.08 650.6000000000001 58.04Q653.9200000000001 60.0 655.8400000000001 63.28Q657.7600000000001 66.56 657.7600000000001 70.72V96.0ZM680.72 96.8Q675.0400000000001 96.8 670.72 94.16Q666.4 91.52 663.96 86.91999999999999Q661.52 82.32 661.52 76.48Q661.52 70.56 663.96 65.92Q666.4 61.28 670.6800000000001 58.68Q674.96 56.08 680.72 56.08Q684.4000000000001 56.08 687.6 57.36Q688.96 57.92 690.08 58.72V37.68H704.0V96.0H690.32V93.76Q689.0400000000001 94.64 687.6 95.28Q684.4000000000001 96.8 680.72 96.8ZM683.2 84.4Q685.52 84.4 687.2 83.4Q688.88 82.4 689.88 80.6Q690.88 78.8 690.88 76.4Q690.88 74.08 689.9200000000001 72.32Q688.96 70.56 687.24 69.52000000000001Q685.52 68.48 683.28 68.48Q681.0400000000001 68.48 679.32 69.52000000000001Q677.6 70.56 676.6 72.36Q675.6 74.16 675.6 76.4Q675.6 78.72 676.56 80.52Q677.52 82.32 679.28 83.36Q681.0400000000001 84.4 683.2 84.4ZM710.88 96.0V56.88H724.88V96.0ZM717.84 52.32Q714.72 52.32 712.64 50.2Q710.56 48.08 710.56 44.879999999999995Q710.56 41.76 712.64 39.599999999999994Q714.72 37.44 717.84 37.44Q721.12 37.44 723.1600000000001 39.599999999999994Q725.2 41.76 725.2 44.879999999999995Q725.2 48.08 723.1600000000001 50.2Q721.12 52.32 717.84 52.32Z" fill="#F5F3EF"/></svg></span>
+        <span id="logo-dark" class="hidden"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 150" class="h-6 sm:h-8 w-auto transition-all duration-500"><g transform="translate(30,20) scale(1.1)"><defs><clipPath id="mm"><path d="M4 10H29L50 38L71 10H96V90H73V46L50 76L27 46V90H4Z"/></clipPath></defs><g clip-path="url(#mm)"><rect x="4" y="10" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="31" y="10" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="58" y="10" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="85" y="10" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="-10" y="26.4" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="17" y="26.4" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="44" y="26.4" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="71" y="26.4" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="98" y="26.4" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="4" y="42.8" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="31" y="42.8" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="58" y="42.8" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="85" y="42.8" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="-10" y="59.2" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="17" y="59.2" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="44" y="59.2" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="71" y="59.2" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="98" y="59.2" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="4" y="75.6" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="31" y="75.6" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="58" y="75.6" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="85" y="75.6" width="25" height="14.4" rx="1.5" fill="#141414"/><rect x="31" y="59.2" width="38" height="14.4" rx="1.5" fill="#F2601D"/></g></g><path d="M174.08 96.0V56.88H188.0V59.36Q189.04 58.56 190.24 57.92Q193.76 56.08 198.24 56.08Q202.24 56.08 205.52 57.92Q207.52 59.12 209.04 60.88Q210.56 59.199999999999996 212.72 58.08Q216.48000000000002 56.08 221.28 56.08Q225.84 56.08 229.44 58.0Q233.04 59.92 235.07999999999998 63.56Q237.12 67.2 237.12 72.24V96.0H223.2V73.36Q223.2 70.88 221.68 69.47999999999999Q220.16 68.08 217.92000000000002 68.08Q216.4 68.08 215.16000000000003 68.72Q213.92000000000002 69.36 213.24 70.52000000000001Q212.56 71.68 212.56 73.36V96.0H198.64V73.36Q198.64 70.88 197.12 69.47999999999999Q195.6 68.08 193.36 68.08Q191.76 68.08 190.56 68.72Q189.36 69.36 188.68 70.52000000000001Q188.0 71.68 188.0 73.36V96.0ZM259.52 96.8Q254.08 96.8 249.84 94.16Q245.6 91.52 243.2 86.91999999999999Q240.8 82.32 240.8 76.48Q240.8 70.56 243.2 65.92Q245.6 61.28 249.84 58.68Q254.08 56.08 259.52 56.08Q263.2 56.08 266.24 57.36Q268.16 58.24 269.6 59.44V56.88H283.28000000000003V96.0H269.6V93.36Q268.16 94.56 266.24 95.44Q263.2 96.8 259.52 96.8ZM262.48 84.4Q265.92 84.4 268.04 82.16Q270.16 79.92 270.16 76.4Q270.16 74.08 269.20000000000005 72.32Q268.24 70.56 266.52 69.52000000000001Q264.8 68.48 262.56 68.48Q260.32 68.48 258.6 69.52000000000001Q256.88 70.56 255.88 72.36Q254.88 74.16 254.88 76.4Q254.88 78.72 255.84 80.52Q256.8 82.32 258.56 83.36Q260.32 84.4 262.48 84.4ZM295.59999999999997 96.0V68.48H286.96V56.88H295.59999999999997V40.72H309.52V56.88H318.15999999999997V68.48H309.52V96.0ZM341.59999999999997 96.88Q335.03999999999996 96.88 330.0 94.28Q324.96 91.68 322.08 87.04Q319.2 82.4 319.2 76.4Q319.2 70.48 322.0 65.88Q324.8 61.28 329.64 58.6Q334.48 55.92 340.56 55.92Q346.48 55.92 351.08000000000004 58.44Q355.68 60.96 358.28 65.4Q360.88 69.84 360.88 75.52Q360.88 76.72 360.76 77.96000000000001Q360.64 79.2 360.24 80.8L332.8 80.96Q333.03999999999996 81.52 333.28 82.08Q334.4 84.48 336.48 85.68Q338.56 86.88 341.59999999999997 86.88Q344.48 86.88 346.68 85.91999999999999Q348.88 84.96 350.64 82.96L357.92 90.24Q355.03999999999996 93.52 350.91999999999996 95.19999999999999Q346.8 96.88 341.59999999999997 96.88ZM332.8 71.92 348.0 71.84Q347.84 70.96000000000001 347.52 70.24Q346.64 68.16 344.96 67.03999999999999Q343.28 65.92 340.71999999999997 65.92Q338.08 65.92 336.15999999999997 67.2Q334.24 68.48 333.2 70.8Q332.96 71.36 332.8 71.92ZM364.96 96.0V56.88H378.88V59.36Q382.71999999999997 56.08 388.8 56.08Q391.6 56.08 393.64 56.8Q395.68 57.519999999999996 397.12 59.04L389.04 69.84Q388.4 69.12 387.24 68.68Q386.08 68.24 384.64 68.24Q381.92 68.24 380.4 69.88Q378.88 71.52 378.88 74.72V96.0ZM399.91999999999996 96.0V56.88H413.91999999999996V96.0ZM406.87999999999994 52.32Q403.75999999999993 52.32 401.67999999999995 50.2Q399.59999999999997 48.08 399.59999999999997 44.879999999999995Q399.59999999999997 41.76 401.67999999999995 39.599999999999994Q403.75999999999993 37.44 406.87999999999994 37.44Q410.15999999999997 37.44 412.19999999999993 39.599999999999994Q414.23999999999995 41.76 414.23999999999995 44.879999999999995Q414.23999999999995 48.08 412.19999999999993 50.2Q410.15999999999997 52.32 406.87999999999994 52.32ZM437.12 96.8Q431.68 96.8 427.44000000000005 94.16Q423.20000000000005 91.52 420.80000000000007 86.91999999999999Q418.40000000000003 82.32 418.40000000000003 76.48Q418.40000000000003 70.56 420.80000000000007 65.92Q423.20000000000005 61.28 427.44000000000005 58.68Q431.68 56.08 437.12 56.08Q440.8 56.08 443.84000000000003 57.36Q445.76000000000005 58.24 447.20000000000005 59.44V56.88H460.88000000000005V96.0H447.20000000000005V93.36Q445.76000000000005 94.56 443.84000000000003 95.44Q440.8 96.8 437.12 96.8ZM440.08000000000004 84.4Q443.52000000000004 84.4 445.64000000000004 82.16Q447.76000000000005 79.92 447.76000000000005 76.4Q447.76000000000005 74.08 446.80000000000007 72.32Q445.84000000000003 70.56 444.12 69.52000000000001Q442.40000000000003 68.48 440.16 68.48Q437.92 68.48 436.20000000000005 69.52000000000001Q434.48 70.56 433.48 72.36Q432.48 74.16 432.48 76.4Q432.48 78.72 433.44000000000005 80.52Q434.40000000000003 82.32 436.16 83.36Q437.92 84.4 440.08000000000004 84.4ZM467.84 96.0V37.68H481.76V96.0ZM502.32 96.0V56.88H516.24V59.36Q517.28 58.56 518.48 57.92Q522.0 56.08 526.48 56.08Q530.48 56.08 533.76 57.92Q535.76 59.12 537.28 60.88Q538.8 59.199999999999996 540.96 58.08Q544.72 56.08 549.52 56.08Q554.08 56.08 557.6800000000001 58.0Q561.28 59.92 563.3199999999999 63.56Q565.36 67.2 565.36 72.24V96.0H551.44V73.36Q551.44 70.88 549.9200000000001 69.47999999999999Q548.4 68.08 546.16 68.08Q544.64 68.08 543.4 68.72Q542.16 69.36 541.48 70.52000000000001Q540.8 71.68 540.8 73.36V96.0H526.88V73.36Q526.88 70.88 525.36 69.47999999999999Q523.84 68.08 521.6 68.08Q520.0 68.08 518.8 68.72Q517.6 69.36 516.9200000000001 70.52000000000001Q516.24 71.68 516.24 73.36V96.0ZM587.76 96.8Q582.32 96.8 578.08 94.16Q573.84 91.52 571.44 86.91999999999999Q569.04 82.32 569.04 76.48Q569.04 70.56 571.44 65.92Q573.84 61.28 578.08 58.68Q582.32 56.08 587.76 56.08Q591.44 56.08 594.48 57.36Q596.4 58.24 597.84 59.44V56.88H611.52V96.0H597.84V93.36Q596.4 94.56 594.48 95.44Q591.44 96.8 587.76 96.8ZM590.72 84.4Q594.16 84.4 596.28 82.16Q598.4 79.92 598.4 76.4Q598.4 74.08 597.44 72.32Q596.48 70.56 594.76 69.52000000000001Q593.04 68.48 590.8 68.48Q588.5600000000001 68.48 586.84 69.52000000000001Q585.12 70.56 584.12 72.36Q583.12 74.16 583.12 76.4Q583.12 78.72 584.0799999999999 80.52Q585.04 82.32 586.8 83.36Q588.5600000000001 84.4 590.72 84.4ZM643.8400000000001 96.0V73.92Q643.8400000000001 71.2 642.2400000000001 69.64Q640.6400000000001 68.08 638.1600000000001 68.08Q636.4800000000001 68.08 635.1600000000001 68.8Q633.8400000000001 69.52 633.1200000000001 70.8Q632.4000000000001 72.08 632.4000000000001 73.92V96.0H618.4800000000001V56.88H632.4000000000001V59.44Q633.5200000000001 58.64 634.8000000000001 57.92Q638.4000000000001 56.08 643.0400000000001 56.08Q647.2800000000001 56.08 650.6000000000001 58.04Q653.9200000000001 60.0 655.8400000000001 63.28Q657.7600000000001 66.56 657.7600000000001 70.72V96.0ZM680.72 96.8Q675.0400000000001 96.8 670.72 94.16Q666.4 91.52 663.96 86.91999999999999Q661.52 82.32 661.52 76.48Q661.52 70.56 663.96 65.92Q666.4 61.28 670.6800000000001 58.68Q674.96 56.08 680.72 56.08Q684.4000000000001 56.08 687.6 57.36Q688.96 57.92 690.08 58.72V37.68H704.0V96.0H690.32V93.76Q689.0400000000001 94.64 687.6 95.28Q684.4000000000001 96.8 680.72 96.8ZM683.2 84.4Q685.52 84.4 687.2 83.4Q688.88 82.4 689.88 80.6Q690.88 78.8 690.88 76.4Q690.88 74.08 689.9200000000001 72.32Q688.96 70.56 687.24 69.52000000000001Q685.52 68.48 683.28 68.48Q681.0400000000001 68.48 679.32 69.52000000000001Q677.6 70.56 676.6 72.36Q675.6 74.16 675.6 76.4Q675.6 78.72 676.56 80.52Q677.52 82.32 679.28 83.36Q681.0400000000001 84.4 683.2 84.4ZM710.88 96.0V56.88H724.88V96.0ZM717.84 52.32Q714.72 52.32 712.64 50.2Q710.56 48.08 710.56 44.879999999999995Q710.56 41.76 712.64 39.599999999999994Q714.72 37.44 717.84 37.44Q721.12 37.44 723.1600000000001 39.599999999999994Q725.2 41.76 725.2 44.879999999999995Q725.2 48.08 723.1600000000001 50.2Q721.12 52.32 717.84 52.32Z" fill="#141414"/></svg></span>
+      </button>
+
+      <div class="pointer-events-auto hidden sm:flex items-center gap-2">
+        <button id="header-city-pill" type="button" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-200 backdrop-blur-md transition hover:border-[#E85A1C]">
+          <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#E85A1C]"></span>
+          <span id="header-loc-text">Belagavi — Tilakwadi</span>
+        </button>
+        <div id="header-user-pill" class="hidden items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[11px] font-medium text-stone-200 backdrop-blur-md">
+          <span id="header-role-badge" class="text-[#E85A1C] font-semibold uppercase">Buyer</span>
+          <span class="opacity-40">•</span>
+          <span id="header-user-id">+91 9845012345</span>
+        </div>
+      </div>
+
+      <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="header-login-btn" type="button" class="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-medium text-white backdrop-blur-md transition hover:border-[#E85A1C] hover:bg-[#E85A1C]">
+          Login
+        </button>
+        <button id="header-sell-btn" type="button" class="rounded-full bg-[#E85A1C] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-white transition hover:bg-[#d14e15]">
+          Sell Surplus
+        </button>
+      </div>
+    </div>
+    <div class="sm:hidden flex justify-center px-3 pb-1 pointer-events-none">
+      <button id="mobile-city-pill" type="button" class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-stone-200 backdrop-blur-md">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#E85A1C]"></span>
+        <span id="mobile-loc-text">Belagavi — Tilakwadi</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PICK CITY (Open Without Login — Flipkart/OLX Browse Entry)    -->
+  <!-- ===================================================================== -->
+  <section id="view-buyer-city" class="scene-panel scene-visible fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6 text-[#F5F3EF]">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E85A1C]">Belagavi Launch • Karnataka Exchange</p>
+        <h1 class="font-editorial mt-2.5 text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">
+          Browse surplus <span class="italic font-normal text-[#E85A1C]">materials</span> near your site.
+        </h1>
+        <p class="mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-stone-300">
+          See live surplus cement, TMT steel, bricks, and tiles across Belagavi and Karnataka without logging in—sign in only when you're ready to buy or sell.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 flex lg:justify-end">
+        <div class="dark-glass w-full max-w-md rounded-2xl p-4 sm:p-6 text-white space-y-3.5 sm:space-y-4">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Step 1 — Pick Your Location</p>
+            <h2 class="font-editorial text-2xl font-semibold mt-1">Belagavi &amp; Karnataka Hubs</h2>
+          </div>
+
+          <div class="relative">
+            <input id="buyer-loc-search" type="text" autocomplete="off" value="Belagavi — Tilakwadi" placeholder="Search Tilakwadi, Udyambag, Hindwadi, Gokak, or Karnataka..." class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+            <div id="buyer-loc-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-48 overflow-y-auto dark-scroll rounded-xl border border-white/15 bg-[#161616] p-1.5 shadow-2xl z-40"></div>
+          </div>
+
+          <div id="buyer-loc-chips" class="flex flex-wrap gap-1.5">
+            <button type="button" data-loc="Belagavi — Tilakwadi" class="buyer-chip rounded-full bg-[#E85A1C] px-2.5 py-1 text-[11px] font-medium text-white">Tilakwadi</button>
+            <button type="button" data-loc="Belagavi — Udyambag" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Udyambag</button>
+            <button type="button" data-loc="Belagavi — Hindwadi" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Hindwadi</button>
+            <button type="button" data-loc="Belagavi — Shahapur" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Shahapur</button>
+            <button type="button" data-loc="Belagavi — Kakati" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Kakati</button>
+            <button type="button" data-loc="Gokak — Belagavi Dist" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Gokak</button>
+            <button type="button" data-loc="Bengaluru — Indiranagar" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Bengaluru</button>
+            <button type="button" data-loc="Hubballi — Vidyanagar" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Hubballi</button>
+          </div>
+
+          <button id="buyer-go-yard-btn" type="button" class="w-full rounded-xl bg-[#E85A1C] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#d14e15]">
+            Browse Materials in Tilakwadi →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: LOCAL YARD (Browse Freely; Login Required Only to Buy)        -->
+  <!-- ===================================================================== -->
+  <section id="view-buyer-yard" class="scene-panel scene-hidden fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+      <div class="lg:col-span-6 paper-card rounded-2xl p-4 sm:p-6 max-h-[44vh] lg:max-h-[75vh] flex flex-col">
+        <div class="flex items-start justify-between gap-3 border-b border-stone-200/80 pb-3.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Available Surplus</p>
+              <span id="area-count-badge" class="rounded-full bg-[#141414] px-2.5 py-0.5 text-[10px] font-semibold text-white">0 lots listed</span>
+            </div>
+            <h2 id="yard-heading" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#141414] mt-0.5">
+              Surplus in <span class="italic font-normal">Belagavi — Tilakwadi</span>
+            </h2>
+          </div>
+          <button id="buyer-change-city-btn" type="button" class="rounded-full border border-stone-300 bg-white px-3 py-1 text-[11px] font-medium text-stone-700 hover:border-[#E85A1C] hover:text-[#E85A1C]">
+            Change City
+          </button>
+        </div>
+
+        <div class="mt-3 flex flex-col sm:flex-row gap-2">
+          <input id="material-filter-input" type="text" placeholder="Search cement, TMT, bricks, tiles..." class="flex-1 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs text-[#141414] placeholder-stone-400 focus:border-[#E85A1C] focus:outline-none" />
+          <div id="yard-cats" class="flex gap-1 rounded-xl bg-stone-200/70 p-1 overflow-x-auto no-scrollbar">
+            <button type="button" data-cat="All" class="yard-cat shrink-0 rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#141414] shadow-sm">All</button>
+            <button type="button" data-cat="Cement" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Cement</button>
+            <button type="button" data-cat="Steel" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Steel</button>
+            <button type="button" data-cat="Masonry" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Bricks</button>
+          </div>
+        </div>
+
+        <div id="listings-feed" class="mt-3 space-y-2.5 overflow-y-auto custom-scroll pr-1"></div>
+      </div>
+
+      <div class="lg:col-span-6 flex lg:justify-end">
+        <div id="yard-detail-card" class="paper-card w-full max-w-md rounded-2xl p-4 sm:p-6">
+          <div id="det-photo-wrap" class="hidden mb-3 overflow-hidden rounded-xl border border-stone-200 h-36 bg-stone-100">
+            <img id="det-photo" alt="Material preview" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex items-start justify-between gap-3 border-b border-stone-200/80 pb-3.5">
+            <div>
+              <span id="det-badge" class="inline-block rounded-full bg-[#E85A1C]/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#E85A1C]">Unused Surplus</span>
+              <h3 id="det-title" class="font-editorial text-2xl font-semibold text-[#141414] mt-1.5">Select a material</h3>
+              <p id="det-loc" class="text-xs text-stone-500 mt-0.5"></p>
+            </div>
+            <div class="text-right">
+              <div id="det-price" class="text-lg font-bold text-[#141414]"></div>
+              <div id="det-save" class="text-[11px] font-medium text-emerald-700"></div>
+            </div>
+          </div>
+
+          <p id="det-desc" class="mt-3 text-xs leading-relaxed text-stone-600"></p>
+          <div id="det-specs" class="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-stone-100/90 p-3 text-xs"></div>
+
+          <button id="reserve-btn" type="button" class="mt-4 w-full rounded-xl bg-[#E85A1C] py-2.5 text-xs font-semibold text-white transition hover:bg-[#d14e15]">
+            Buy / Reserve Lot →
+          </button>
+          <p id="reserve-note" class="mt-2 text-center text-[11px] text-stone-500">Free to browse • Login required only to reserve &amp; buy</p>
+          <p id="reserve-msg" class="mt-2.5 hidden rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs text-emerald-800"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: BUYER RESERVATIONS                                            -->
+  <!-- ===================================================================== -->
+  <section id="view-buyer-orders" class="scene-panel scene-hidden fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
+    <div class="mx-auto w-full max-w-3xl px-4 sm:px-8">
+      <div class="paper-card rounded-2xl p-6 sm:p-8">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Buyer Account • Orders</p>
+        <h2 class="font-editorial text-3xl font-semibold text-[#141414] mt-1">Your Reserved Lots</h2>
+        <div id="reservations-list" class="mt-4 space-y-2.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 4: SELLER UPLOAD & AI SCAN (Separate Seller Interface)           -->
+  <!-- ===================================================================== -->
+  <section id="view-seller-upload" class="scene-panel scene-hidden fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-5 paper-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Seller Portal • AI Scanner</p>
+          <h2 class="font-editorial mt-1 text-2xl sm:text-3xl font-semibold text-[#141414]">
+            Upload photo to <span class="italic font-normal text-[#E85A1C]">detect</span> material.
+          </h2>
+        </div>
+
+        <label for="photo-upload" class="group relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-stone-300 bg-white/70 p-4 text-center cursor-pointer transition hover:border-[#E85A1C]">
+          <input id="photo-upload" type="file" accept="image/*" class="hidden" />
+          <img id="upload-preview" alt="Material preview" class="hidden h-32 w-full rounded-lg object-cover mb-2.5" />
+          <div id="upload-placeholder" class="py-3">
+            <div class="text-xs font-semibold text-[#141414]">Click to upload site material photo</div>
+            <div class="text-[11px] text-stone-500 mt-0.5">AI detects Cement, TMT Steel, Bricks, or Tiles</div>
+          </div>
+          <div id="ai-scan-pill" class="hidden rounded-full bg-[#141414] px-3 py-1 text-[11px] font-medium text-white">
+            Analyzing image...
+          </div>
+        </label>
+
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.14em] text-stone-500 mb-1.5">Test AI recognition with sample photos:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-sample="bricks" class="sample-photo-btn rounded-full border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-700 hover:border-[#E85A1C] hover:text-[#E85A1C]">Clay Bricks</button>
+            <button type="button" data-sample="steel" class="sample-photo-btn rounded-full border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-700 hover:border-[#E85A1C] hover:text-[#E85A1C]">TMT Steel</button>
+            <button type="button" data-sample="cement" class="sample-photo-btn rounded-full border border-stone-300 bg-white px-2.5 py-1 text-[11px] font-medium text-stone-700 hover:border-[#E85A1C] hover:text-[#E85A1C]">Cement Bags</button>
+          </div>
+        </div>
+
+        <div id="ai-result-box" class="hidden rounded-xl border border-[#E85A1C]/30 bg-[#E85A1C]/10 p-3 text-xs text-[#141414]">
+          <div class="flex items-center justify-between font-semibold">
+            <span id="ai-detected-label">AI Detected</span>
+            <span id="ai-confidence" class="text-[#E85A1C]">94% match</span>
+          </div>
+          <p class="text-[11px] text-stone-600 mt-1">Auto-filled on the right. Add your quantity &amp; pickup location.</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex lg:justify-end">
+        <form id="sell-form" class="dark-glass w-full max-w-md rounded-2xl p-4 sm:p-6 text-white space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-400">Item Details &amp; Location</span>
+            <span class="text-[10px] text-[#E85A1C] font-medium">Seller Portal</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Material Type (AI)</label>
+              <select id="sell-cat" class="mt-1 w-full rounded-lg border border-white/15 bg-stone-900 px-2.5 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none">
+                <option value="Cement">Cement</option>
+                <option value="Steel">Steel / TMT</option>
+                <option value="Masonry">Bricks &amp; Blocks</option>
+                <option value="Tiles">Tiles &amp; Wood</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Condition (AI)</label>
+              <select id="sell-cond" class="mt-1 w-full rounded-lg border border-white/15 bg-stone-900 px-2.5 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none">
+                <option>Sealed / Unopened</option>
+                <option>Unused Surplus</option>
+                <option>Salvaged / Clean</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Material Title &amp; Grade</label>
+            <input id="sell-title" type="text" required placeholder="Upload photo or enter e.g. ACC Cement 50 Bags" class="mt-1 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">How Much Quantity?</label>
+              <input id="sell-qty" type="text" required placeholder="e.g. 45 bags / 1.5 MT" class="mt-1 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Asking Price (₹)</label>
+              <input id="sell-price" type="text" required placeholder="e.g. ₹310 / bag" class="mt-1 w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Item Pickup Location (Belagavi / Karnataka)</label>
+            <select id="sell-location" class="mt-1 w-full rounded-lg border border-white/15 bg-stone-900 px-2.5 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none"></select>
+          </div>
+
+          <button type="submit" class="w-full rounded-xl bg-[#E85A1C] py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition hover:bg-[#d14e15]">
+            Publish Item to Yard →
+          </button>
+
+          <p id="sell-status" class="hidden rounded-lg bg-emerald-500/15 border border-emerald-400/30 px-3 py-2 text-xs text-emerald-200"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 5: SELLER MY LISTINGS                                            -->
+  <!-- ===================================================================== -->
+  <section id="view-seller-listings" class="scene-panel scene-hidden fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
+    <div class="mx-auto w-full max-w-3xl px-4 sm:px-8">
+      <div class="paper-card rounded-2xl p-6 sm:p-8">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Seller Portal • Inventory</p>
+            <h2 class="font-editorial text-3xl font-semibold text-[#141414] mt-1">Your Active Listings</h2>
+          </div>
+          <button id="seller-add-another-btn" type="button" class="rounded-full bg-[#E85A1C] px-4 py-2 text-xs font-semibold text-white hover:bg-[#d14e15]">+ Add Material</button>
+        </div>
+        <div id="seller-listings-feed" class="mt-4 space-y-2.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 6: ABOUT US                                                      -->
+  <!-- ===================================================================== -->
+  <section id="view-about" class="scene-panel scene-hidden fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
+    <div class="mx-auto w-full max-w-5xl px-4 sm:px-8">
+      <div class="paper-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-stone-200/80 pb-4">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">About Material Mandi</p>
+          <h2 class="font-editorial mt-1 text-3xl sm:text-4xl font-semibold text-[#141414]">
+            Built in <span class="italic font-normal text-[#E85A1C]">Belagavi</span> for every construction site in Karnataka.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-stone-600 max-w-3xl">
+            Every construction project ends with leftover cement bags, uncut TMT steel, extra bricks, and boxed tiles. Material Mandi gives contractors, builders, and homeowners a trusted local exchange to recover value on surplus materials while helping nearby sites buy verified stock at lower cost.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-stone-200/80 bg-white/75 p-4">
+            <div class="text-xs font-bold text-[#E85A1C]">01 • LAUNCH HUB</div>
+            <div class="font-editorial text-xl font-semibold mt-1">Belagavi First</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-600">Covering Tilakwadi, Udyambag, Hindwadi, Shahapur, Kakati, and all Belagavi taluks before scaling across Karnataka.</p>
+          </div>
+          <div class="rounded-xl border border-stone-200/80 bg-white/75 p-4">
+            <div class="text-xs font-bold text-[#E85A1C]">02 • AI VERIFIED</div>
+            <div class="font-editorial text-xl font-semibold mt-1">Photo-First Listing</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-600">Sellers upload a quick site photo; AI tags the material grade and condition so buyers know exactly what they're reserving.</p>
+          </div>
+          <div class="rounded-xl border border-stone-200/80 bg-white/75 p-4">
+            <div class="text-xs font-bold text-[#E85A1C]">03 • ZERO WASTE</div>
+            <div class="font-editorial text-xl font-semibold mt-1">Circular Building</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-600">Direct site-to-site pickup keeps usable steel, cement, and masonry out of landfills and cuts transport emissions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIN MODAL (Triggered Only When Buying or Entering Seller Portal)    -->
+  <!-- ===================================================================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="dark-glass w-full max-w-md rounded-2xl p-4 sm:p-6 text-white space-y-3.5 sm:space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <p id="auth-modal-kicker" class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Login Required to Continue</p>
+          <h3 id="auth-modal-title" class="font-editorial text-2xl font-semibold mt-0.5">Sign in to complete your order</h3>
+        </div>
+        <button id="close-auth-modal" type="button" class="rounded-full p-1 text-stone-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" data-role="buyer" class="auth-role-btn rounded-xl border border-[#E85A1C] bg-[#E85A1C]/20 p-2.5 text-left transition">
+          <div class="text-xs font-semibold text-white">Buyer Account</div>
+          <div class="text-[10px] text-stone-300">Reserve &amp; buy lots</div>
+        </button>
+        <button type="button" data-role="seller" class="auth-role-btn rounded-xl border border-white/15 bg-white/5 p-2.5 text-left transition">
+          <div class="text-xs font-semibold text-white">Seller Account</div>
+          <div class="text-[10px] text-stone-400">Upload &amp; sell stock</div>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-400">Phone or Email</span>
+        <div class="flex gap-1 rounded-lg bg-white/5 p-0.5 text-[10px]">
+          <button type="button" id="method-phone-btn" class="rounded-md bg-[#E85A1C] px-2 py-0.5 font-semibold text-white">Phone</button>
+          <button type="button" id="method-email-btn" class="rounded-md px-2 py-0.5 text-stone-300">Email</button>
+        </div>
+      </div>
+
+      <form id="auth-form" class="space-y-3">
+        <div id="phone-field">
+          <div class="flex rounded-xl border border-white/15 bg-white/5 overflow-hidden focus-within:border-[#E85A1C]">
+            <span class="px-3 py-2.5 text-xs font-semibold text-stone-400 border-r border-white/10">+91</span>
+            <input id="auth-phone" type="tel" maxlength="10" value="9845012345" placeholder="10-digit mobile number" class="w-full bg-transparent px-3 py-2.5 text-sm text-white placeholder-stone-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="email-field" class="hidden">
+          <input id="auth-email" type="email" placeholder="name@firm.com" class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+        </div>
+
+        <div id="otp-row" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-stone-300">
+            <span>Enter 4-digit demo OTP (pre-filled):</span>
+            <span class="text-[#E85A1C] font-semibold">1234</span>
+          </div>
+          <input id="auth-otp" type="text" maxlength="4" value="1234" class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-center tracking-[0.4em] text-sm font-bold text-white focus:border-[#E85A1C] focus:outline-none" />
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="w-full rounded-xl bg-[#E85A1C] py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#d14e15]">
+          Send OTP &amp; Continue →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Pill Navigation Dock (Always Visible) -->
+  <nav id="bottom-dock" aria-label="Workspace navigation" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-auto w-[calc(100%-1.25rem)] max-w-fit">
+    <div id="dock-items" class="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/15 bg-[#141414]/92 px-2 py-1.5 text-[11px] sm:text-xs font-medium text-stone-300 shadow-2xl backdrop-blur-md"></div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. BELAGAVI + ALL-KARNATAKA LOCATIONS
+    // =========================================================================
+    const KARNATAKA_LOCATIONS = [
+      { label: 'Belagavi — Tilakwadi', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Udyambag', district: 'Belagavi', region: 'Industrial Estate' },
+      { label: 'Belagavi — Hindwadi', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Shahapur', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Vadgaon', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Camp', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Sadashiv Nagar', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Hanuman Nagar', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Bhagyanagar', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Angol', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Khasbag', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Kakati', district: 'Belagavi', region: 'Industrial Area' },
+      { label: 'Belagavi — Auto Nagar', district: 'Belagavi', region: 'Industrial Area' },
+      { label: 'Belagavi — Kanbargi', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Kangrali', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Mahantesh Nagar', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Shivabasava Nagar', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Nehru Nagar', district: 'Belagavi', region: 'Belagavi City' },
+      { label: 'Belagavi — Peeranwadi', district: 'Belagavi', region: 'Belagavi South' },
+      { label: 'Belagavi — Machhe', district: 'Belagavi', region: 'Belagavi South' },
+      { label: 'Belagavi — Sambra (Airport Rd)', district: 'Belagavi', region: 'Belagavi East' },
+      { label: 'Gokak — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Chikkodi — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Athani — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Bailhongal — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Saundatti — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Khanapur — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Nipani — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Hukkeri — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Ramdurg — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Raybag — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Kittur — Belagavi Dist', district: 'Belagavi', region: 'Taluk Hub' },
+      { label: 'Bengaluru — Indiranagar', district: 'Bengaluru Urban', region: 'South Karnataka' },
+      { label: 'Bengaluru — Whitefield', district: 'Bengaluru Urban', region: 'South Karnataka' },
+      { label: 'Mysuru — Vijayanagar', district: 'Mysuru', region: 'Old Mysuru' },
+      { label: 'Mangaluru — Bejai', district: 'Dakshina Kannada', region: 'Coastal Karnataka' },
+      { label: 'Hubballi — Vidyanagar', district: 'Dharwad', region: 'North Karnataka' },
+      { label: 'Kalaburagi — Sedam Road', district: 'Kalaburagi', region: 'Kalyana Karnataka' },
+      { label: 'Ballari — Cantonment', district: 'Ballari', region: 'Kalyana Karnataka' },
+      { label: 'Shivamogga — Vinoba Nagar', district: 'Shivamogga', region: 'Malnad' }
+    ];
+
+    const sellLocSelect = document.getElementById('sell-location');
+    KARNATAKA_LOCATIONS.forEach(l => {
+      const opt = document.createElement('option');
+      opt.value = l.label;
+      opt.textContent = `${l.label} (${l.district})`;
+      sellLocSelect.appendChild(opt);
+    });
+
+    const INITIAL_LISTINGS = [
+      { id: 'bg1', loc: 'Belagavi — Tilakwadi', dist: '1.2 km', cat: 'Cement', title: 'ACC Suraksha PPC Cement (Sealed)', qty: '85 bags', price: '₹302 / bag', save: 'Save 18% vs retail', cond: 'Sealed / Unopened', seller: 'Malaprabha Civil Works', desc: 'Dry-stored unopened batch from RPD Cross residential slab; ready for immediate pickup.', photo: '' },
+      { id: 'bg2', loc: 'Belagavi — Udyambag', dist: '2.4 km', cat: 'Steel', title: 'JSW Fe 550D 12mm & 16mm TMT Rebar', qty: '2.4 MT', price: '₹53,600 / MT', save: 'Save 16% vs retail', cond: 'Unused Surplus', seller: 'Udyambag Fab & Infra', desc: 'Full 12m straight lengths leftover from industrial shed fabrication in Udyambag.', photo: '' },
+      { id: 'bg3', loc: 'Belagavi — Hindwadi', dist: '1.6 km', cat: 'Masonry', title: 'Khanapur Kiln Wire-Cut Red Bricks', qty: '2,600 pcs', price: '₹6.90 / pc', save: 'Save 22% vs retail', cond: 'Unused Surplus', seller: 'Hindwadi Builders', desc: 'Clean, even-fired terracotta bricks stacked on site near Vaccine Depot.', photo: '' },
+      { id: 'bg4', loc: 'Belagavi — Shahapur', dist: '2.1 km', cat: 'Masonry', title: '6-inch AAC Lightweight Blocks', qty: '540 blocks', price: '₹48 / block', save: 'Save 21% vs retail', cond: 'Unused Surplus', seller: 'Khasbag Erectors', desc: 'Surplus partition blocks stored dry on ground floor.', photo: '' },
+      { id: 'bg5', loc: 'Belagavi — Kakati', dist: '4.5 km', cat: 'Cement', title: 'UltraTech OPC 53 Grade (50 kg)', qty: '120 bags', price: '₹310 / bag', save: 'Save 17% vs retail', cond: 'Sealed / Unopened', seller: 'Kakati Industrial Yard', desc: 'Palletized surplus cement from warehouse foundation work.', photo: '' }
+    ];
+
+    let listings = [...INITIAL_LISTINGS];
+    let sellerOwnListings = [];
+    let buyerReservations = [];
+
+    let isLoggedIn = false;
+    let userRole = null; // null when browsing anonymously; 'buyer' or 'seller' once logged in
+    let modalRole = 'buyer';
+    let authMethod = 'phone';
+    let otpSent = false;
+    let pendingAction = null; // 'reserve' | 'sell' | null
+
+    let selectedLocation = 'Belagavi — Tilakwadi';
+    let activeCategory = 'All';
+    let activeListingId = 'bg1';
+    let currentViewId = 'view-buyer-city';
+    let uploadedPhotoDataUrl = '';
+
+    const GUEST_VIEWS = [
+      { id: 'view-buyer-city', label: 'Pick City' },
+      { id: 'view-buyer-yard', label: 'Browse Yard' },
+      { id: 'view-about', label: 'About Us' }
+    ];
+    const BUYER_VIEWS = [
+      { id: 'view-buyer-city', label: 'Pick City' },
+      { id: 'view-buyer-yard', label: 'Local Yard' },
+      { id: 'view-buyer-orders', label: 'Reservations' },
+      { id: 'view-about', label: 'About Us' }
+    ];
+    const SELLER_VIEWS = [
+      { id: 'view-seller-upload', label: 'Upload & AI' },
+      { id: 'view-seller-listings', label: 'My Listings' },
+      { id: 'view-about', label: 'About Us' }
+    ];
+
+    // =========================================================================
+    // 2. FLIPKART-STYLE AUTH MODAL (Triggered on Buy or Sell)
+    // =========================================================================
+    const authModal = document.getElementById('auth-modal');
+
+    function openAuthModal(targetRole, reasonTitle, nextAction) {
+      modalRole = targetRole || 'buyer';
+      pendingAction = nextAction || null;
+      otpSent = false;
+      document.getElementById('otp-row').classList.add('hidden');
+      document.getElementById('auth-modal-title').textContent = reasonTitle || 'Sign in to continue';
+      updateModalUI();
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    function updateModalUI() {
+      document.querySelectorAll('.auth-role-btn').forEach(b => {
+        const act = b.dataset.role === modalRole;
+        b.className = act
+          ? 'auth-role-btn rounded-xl border border-[#E85A1C] bg-[#E85A1C]/20 p-2.5 text-left transition'
+          : 'auth-role-btn rounded-xl border border-white/15 bg-white/5 p-2.5 text-left transition';
+      });
+      document.getElementById('auth-submit-btn').textContent = otpSent
+        ? `Verify OTP & Continue as ${modalRole === 'buyer' ? 'Buyer' : 'Seller'} →`
+        : `Send OTP & Continue →`;
+    }
+
+    document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+    document.querySelectorAll('.auth-role-btn').forEach(b => {
+      b.addEventListener('click', () => { modalRole = b.dataset.role; updateModalUI(); });
+    });
+
+    document.getElementById('method-phone-btn').addEventListener('click', () => {
+      authMethod = 'phone';
+      document.getElementById('phone-field').classList.remove('hidden');
+      document.getElementById('email-field').classList.add('hidden');
+      document.getElementById('method-phone-btn').className = 'rounded-md bg-[#E85A1C] px-2 py-0.5 font-semibold text-white';
+      document.getElementById('method-email-btn').className = 'rounded-md px-2 py-0.5 text-stone-300';
+    });
+
+    document.getElementById('method-email-btn').addEventListener('click', () => {
+      authMethod = 'email';
+      document.getElementById('email-field').classList.remove('hidden');
+      document.getElementById('phone-field').classList.add('hidden');
+      document.getElementById('method-email-btn').className = 'rounded-md bg-[#E85A1C] px-2 py-0.5 font-semibold text-white';
+      document.getElementById('method-phone-btn').className = 'rounded-md px-2 py-0.5 text-stone-300';
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!otpSent) {
+        otpSent = true;
+        document.getElementById('otp-row').classList.remove('hidden');
+        updateModalUI();
+        return;
+      }
+      isLoggedIn = true;
+      userRole = modalRole;
+      const ident = authMethod === 'phone'
+        ? '+91 ' + (document.getElementById('auth-phone').value.trim() || '9845012345')
+        : (document.getElementById('auth-email').value.trim() || 'partner@materialmandi.in');
+
+      document.getElementById('header-user-id').textContent = ident;
+      document.getElementById('header-role-badge').textContent = userRole === 'buyer' ? 'Buyer' : 'Seller';
+      document.getElementById('header-user-pill').classList.remove('hidden');
+      document.getElementById('header-user-pill').classList.add('inline-flex');
+      document.getElementById('header-login-btn').textContent = 'Logout';
+
+      closeAuthModal();
+      renderDock();
+
+      if (pendingAction === 'reserve') {
+        completeReservation();
+        switchView('view-buyer-yard');
+      } else if (userRole === 'seller' || pendingAction === 'sell') {
+        userRole = 'seller';
+        document.getElementById('header-role-badge').textContent = 'Seller';
+        renderDock();
+        switchView('view-seller-upload');
+      } else {
+        switchView('view-buyer-yard');
+      }
+      pendingAction = null;
+    });
+
+    document.getElementById('header-login-btn').addEventListener('click', () => {
+      if (isLoggedIn) {
+        isLoggedIn = false;
+        userRole = null;
+        document.getElementById('header-user-pill').classList.add('hidden');
+        document.getElementById('header-login-btn').textContent = 'Login';
+        renderDock();
+        switchView('view-buyer-city');
+      } else {
+        openAuthModal('buyer', 'Sign in to Material Mandi', null);
+      }
+    });
+
+    document.getElementById('header-sell-btn').addEventListener('click', () => {
+      if (!isLoggedIn || userRole !== 'seller') {
+        openAuthModal('seller', 'Seller login required to upload & sell', 'sell');
+      } else {
+        switchView('view-seller-upload');
+      }
+    });
+
+    // =========================================================================
+    // 3. VIEW, DOCK & CAMERA SWITCHING
+    // =========================================================================
+    const ALL_VIEW_IDS = ['view-buyer-city', 'view-buyer-yard', 'view-buyer-orders', 'view-seller-upload', 'view-seller-listings', 'view-about'];
+
+    function getActiveViewsList() {
+      if (!isLoggedIn) return GUEST_VIEWS;
+      return userRole === 'seller' ? SELLER_VIEWS : BUYER_VIEWS;
+    }
+
+    function renderDock() {
+      const views = getActiveViewsList();
+      const dock = document.getElementById('dock-items');
+      dock.innerHTML = views.map(v => `
+        <button type="button" data-view="${v.id}" class="dock-btn shrink-0 whitespace-nowrap rounded-full px-3 sm:px-3.5 py-1.5 transition ${v.id === currentViewId ? 'bg-[#E85A1C] text-white' : 'hover:text-white'}">${v.label}</button>
+      `).join('');
+      dock.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.view));
+      });
+    }
+
+    function getCameraIndexForView(viewId) {
+      if (viewId === 'view-buyer-city') return 0;
+      if (viewId === 'view-buyer-yard' || viewId === 'view-seller-listings') return 1;
+      if (viewId === 'view-seller-upload' || viewId === 'view-buyer-orders') return 2;
+      return 3;
+    }
+
+    function switchView(viewId) {
+      currentViewId = viewId;
+      ALL_VIEW_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('scene-visible', id === viewId);
+        el.classList.toggle('scene-hidden', id !== viewId);
+      });
+      renderDock();
+
+      const camIdx = getCameraIndexForView(viewId);
+      const dark = CAMERA_STATES[camIdx].dark;
+      document.getElementById('logo-light').classList.toggle('hidden', !dark);
+      document.getElementById('logo-dark').classList.toggle('hidden', dark);
+
+      const cityPill = document.getElementById('header-city-pill');
+      cityPill.className = dark
+        ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-200 backdrop-blur-md transition hover:border-[#E85A1C]'
+        : 'inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/85 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-700 backdrop-blur-md transition hover:border-[#E85A1C]';
+
+      const loginBtn = document.getElementById('header-login-btn');
+      loginBtn.className = dark
+        ? 'rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:border-[#E85A1C] hover:bg-[#E85A1C]'
+        : 'rounded-full border border-stone-300 bg-white/90 px-4 py-2 text-xs font-medium text-[#141414] transition hover:border-[#141414]';
+    }
+
+    // =========================================================================
+    // 4. BUYER & GUEST BROWSE LOGIC
+    // =========================================================================
+    function shortArea(loc) {
+      const parts = loc.split('—');
+      return (parts[1] || parts[0]).trim();
+    }
+    function cityPrefix(loc) {
+      return loc.split('—')[0].trim().toLowerCase();
+    }
+
+    function ensureListingsForCity(loc) {
+      const city = cityPrefix(loc);
+      const area = shortArea(loc);
+      const hasMatch = listings.some(i => i.loc.toLowerCase().includes(area.toLowerCase()));
+      if (!hasMatch) {
+        const baseId = 'ka-' + (city + area).replace(/[^a-z0-9]/g, '');
+        listings.unshift(
+          { id: baseId + '-1', loc, dist: '1.9 km', cat: 'Cement', title: 'OPC 53 Grade Cement (Sealed)', qty: '55 bags', price: '₹308 / bag', save: 'Save 18% vs retail', cond: 'Sealed / Unopened', seller: area + ' Site Yard', desc: `Verified leftover cement bags from active site in ${loc}.`, photo: '' },
+          { id: baseId + '-2', loc, dist: '3.1 km', cat: 'Steel', title: 'Fe 550D 12mm TMT Rebar', qty: '1.3 MT', price: '₹53,900 / MT', save: 'Save 15% vs retail', cond: 'Unused Surplus', seller: area + ' Contractors', desc: `Uncut 12m TMT bundles available for immediate pickup in ${loc}.`, photo: '' },
+          { id: baseId + '-3', loc, dist: '2.5 km', cat: 'Masonry', title: 'AAC Blocks / Clay Bricks Lot', qty: '1,600 pcs', price: '₹6.90 / pc', save: 'Save 22% vs retail', cond: 'Unused Surplus', seller: area + ' Developers', desc: `Clean surplus masonry units stacked on site in ${loc}.`, photo: '' }
+        );
+      }
+    }
+
+    function getMatchingListings() {
+      ensureListingsForCity(selectedLocation);
+      const q = document.getElementById('material-filter-input').value.trim().toLowerCase();
+      const area = shortArea(selectedLocation).toLowerCase();
+      const city = cityPrefix(selectedLocation);
+
+      let pool = listings.filter(item => item.loc.toLowerCase().includes(area) || (city !== 'belagavi' && item.loc.toLowerCase().includes(city)));
+      if (pool.length === 0) pool = listings;
+      if (activeCategory !== 'All') pool = pool.filter(i => i.cat === activeCategory);
+      if (q) pool = pool.filter(i => (i.title + ' ' + i.cat + ' ' + i.desc).toLowerCase().includes(q));
+      return pool;
+    }
+
+    function renderListings() {
+      const feed = document.getElementById('listings-feed');
+      const items = getMatchingListings();
+      document.getElementById('yard-heading').innerHTML = `Surplus in <span class="italic font-normal">${selectedLocation}</span>`;
+      document.getElementById('area-count-badge').textContent = `${items.length} ${items.length === 1 ? 'lot' : 'lots'} listed in area`;
+      document.getElementById('header-loc-text').textContent = selectedLocation;
+          document.getElementById('mobile-loc-text').textContent = selectedLocation;
+
+      if (items.length === 0) {
+        feed.innerHTML = `<div class="rounded-xl border border-dashed border-stone-300 p-6 text-center text-xs text-stone-500">No matching surplus lots in this filter.</div>`;
+        return;
+      }
+      if (!items.some(i => i.id === activeListingId)) activeListingId = items[0].id;
+
+      feed.innerHTML = items.map(item => {
+        const active = item.id === activeListingId;
+        const thumb = item.photo ? `<img src="${item.photo}" alt="" class="h-12 w-12 rounded-lg object-cover shrink-0 border border-stone-200" />` : '';
+        return `
+          <button type="button" data-id="${item.id}" class="listing-row w-full rounded-xl border p-3.5 text-left transition ${active ? 'border-[#E85A1C] bg-[#E85A1C]/5' : 'border-stone-200/80 bg-white/75 hover:border-stone-300'}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                ${thumb}
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="rounded bg-stone-200/80 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-stone-700">${item.cat}</span>
+                    <span class="text-[11px] text-stone-500">${item.dist} away</span>
+                  </div>
+                  <div class="text-sm font-semibold text-[#141414] mt-1">${item.title}</div>
+                  <div class="text-xs text-stone-500 mt-0.5">${item.qty} • ${item.seller}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-bold text-[#141414]">${item.price}</div>
+                <div class="text-[10px] font-semibold text-emerald-700">${item.save}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      feed.querySelectorAll('.listing-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeListingId = btn.dataset.id;
+          renderListings();
+          renderDetail();
+          if (window.innerWidth < 1024) {
+            const detCard = document.getElementById('yard-detail-card');
+            if (detCard) detCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const item = listings.find(x => x.id === activeListingId) || listings[0];
+      if (!item) return;
+      const photoWrap = document.getElementById('det-photo-wrap');
+      const photoImg = document.getElementById('det-photo');
+      if (item.photo) { photoImg.src = item.photo; photoWrap.classList.remove('hidden'); }
+      else photoWrap.classList.add('hidden');
+      document.getElementById('det-badge').textContent = item.cond;
+      document.getElementById('det-title').textContent = item.title;
+      document.getElementById('det-loc').textContent = `${item.loc} (${item.dist} away)`;
+      document.getElementById('det-price').textContent = item.price;
+      document.getElementById('det-save').textContent = item.save;
+      document.getElementById('det-desc').textContent = item.desc;
+      document.getElementById('det-specs').innerHTML = `
+        <div><span class="text-[10px] uppercase text-stone-500">Available Qty</span><div class="font-semibold text-[#141414]">${item.qty}</div></div>
+        <div><span class="text-[10px] uppercase text-stone-500">Seller</span><div class="font-semibold text-[#141414]">${item.seller}</div></div>
+      `;
+      document.getElementById('reserve-msg').classList.add('hidden');
+    }
+
+    function completeReservation() {
+      const item = listings.find(x => x.id === activeListingId);
+      if (!item) return;
+      const pin = 'MM-' + Math.floor(1000 + Math.random() * 9000);
+      buyerReservations.unshift({ title: item.title, loc: item.loc, qty: item.qty, price: item.price, pin });
+      renderReservations();
+      const msg = document.getElementById('reserve-msg');
+      msg.textContent = `Order confirmed! Pickup pin #${pin} saved to your Reservations.`;
+      msg.classList.remove('hidden');
+    }
+
+    document.getElementById('reserve-btn').addEventListener('click', () => {
+      if (!isLoggedIn) {
+        openAuthModal('buyer', 'Login required to buy & reserve this lot', 'reserve');
+        return;
+      }
+      completeReservation();
+    });
+
+    function renderReservations() {
+      const list = document.getElementById('reservations-list');
+      if (buyerReservations.length === 0) {
+        list.innerHTML = `<div class="rounded-xl border border-dashed border-stone-300 p-6 text-center text-xs text-stone-500">No reserved lots yet. Browse Local Yard to buy materials.</div>`;
+        return;
+      }
+      list.innerHTML = buyerReservations.map(r => `
+        <div class="rounded-xl border border-stone-200 bg-white/80 p-4 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-semibold text-[#141414]">${r.title}</div>
+            <div class="text-xs text-stone-500">${r.loc} • ${r.qty}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-bold text-[#E85A1C]">Pin #${r.pin}</div>
+            <div class="text-xs font-semibold text-[#141414]">${r.price}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const bLocInput = document.getElementById('buyer-loc-search');
+    const bLocDrop = document.getElementById('buyer-loc-dropdown');
+
+    function showBuyerDropdown(q) {
+      const query = (q || '').trim().toLowerCase();
+      const matches = KARNATAKA_LOCATIONS.filter(l => !query || (l.label + ' ' + l.district + ' ' + l.region).toLowerCase().includes(query)).slice(0, 14);
+      bLocDrop.innerHTML = matches.map(m => `
+        <button type="button" data-loc="${m.label}" class="b-loc-opt w-full flex items-center justify-between rounded-lg px-3 py-2 text-left text-xs text-stone-200 hover:bg-[#E85A1C]/20 hover:text-white">
+          <span>${m.label}</span><span class="text-[10px] text-stone-400">${m.region}</span>
+        </button>
+      `).join('') || `<div class="px-3 py-2 text-xs text-stone-400">Using "${q}"</div>`;
+      bLocDrop.querySelectorAll('.b-loc-opt').forEach(o => {
+        o.addEventListener('click', () => {
+          selectedLocation = o.dataset.loc;
+          bLocInput.value = selectedLocation;
+          bLocDrop.classList.add('hidden');
+          document.getElementById('header-loc-text').textContent = selectedLocation;
+          document.getElementById('mobile-loc-text').textContent = selectedLocation;
+          document.getElementById('buyer-go-yard-btn').textContent = `Browse Materials in ${shortArea(selectedLocation)} →`;
+        });
+      });
+      bLocDrop.classList.remove('hidden');
+    }
+
+    bLocInput.addEventListener('focus', () => showBuyerDropdown(bLocInput.value));
+    bLocInput.addEventListener('input', (e) => {
+      selectedLocation = e.target.value.trim() || 'Belagavi — Tilakwadi';
+      showBuyerDropdown(e.target.value);
+      document.getElementById('header-loc-text').textContent = selectedLocation;
+          document.getElementById('mobile-loc-text').textContent = selectedLocation;
+      document.getElementById('buyer-go-yard-btn').textContent = `Browse Materials in ${shortArea(selectedLocation)} →`;
+    });
+    document.addEventListener('click', (e) => {
+      if (!bLocInput.contains(e.target) && !bLocDrop.contains(e.target)) bLocDrop.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.buyer-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        selectedLocation = chip.dataset.loc;
+        bLocInput.value = selectedLocation;
+        bLocDrop.classList.add('hidden');
+        document.querySelectorAll('.buyer-chip').forEach(c => {
+          c.className = c === chip
+            ? 'buyer-chip rounded-full bg-[#E85A1C] px-2.5 py-1 text-[11px] font-medium text-white'
+            : 'buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40';
+        });
+        document.getElementById('header-loc-text').textContent = selectedLocation;
+          document.getElementById('mobile-loc-text').textContent = selectedLocation;
+        document.getElementById('buyer-go-yard-btn').textContent = `Browse Materials in ${shortArea(selectedLocation)} →`;
+      });
+    });
+
+    document.getElementById('buyer-go-yard-btn').addEventListener('click', () => { renderListings(); switchView('view-buyer-yard'); });
+    document.getElementById('buyer-change-city-btn').addEventListener('click', () => switchView('view-buyer-city'));
+    document.getElementById('header-city-pill').addEventListener('click', () => switchView('view-buyer-city'));
+    document.getElementById('mobile-city-pill').addEventListener('click', () => switchView('view-buyer-city'));
+    document.getElementById('material-filter-input').addEventListener('input', renderListings);
+
+    document.querySelectorAll('.yard-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.yard-cat').forEach(b => {
+          b.className = b === btn ? 'yard-cat rounded-lg bg-white px-2.5 py-1 text-[11px] font-semibold text-[#141414] shadow-sm' : 'yard-cat rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600';
+        });
+        renderListings();
+      });
+    });
+
+    // =========================================================================
+    // 5. SELLER WORKSPACE LOGIC (AI Photo Recognition + My Listings)
+    // =========================================================================
+    function classifyMaterialFromImage(imgEl, fileNameHint = '') {
+      const c = document.createElement('canvas'); c.width = 48; c.height = 48;
+      const ctx = c.getContext('2d'); ctx.drawImage(imgEl, 0, 0, 48, 48);
+      const data = ctx.getImageData(0, 0, 48, 48).data;
+      let rSum = 0, warmPixels = 0, darkMetallic = 0, lightNeutral = 0;
+      const total = 48 * 48;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        rSum += r;
+        if (r > g + 25 && r > b + 30) warmPixels++;
+        if (r < 95 && g < 95 && b < 105 && Math.abs(r - b) < 20) darkMetallic++;
+        if (r > 165 && g > 160 && b > 150 && Math.abs(r - b) < 22) lightNeutral++;
+      }
+      const hint = fileNameHint.toLowerCase();
+      if (hint.includes('brick') || warmPixels / total > 0.22) return { cat: 'Masonry', title: 'Wire-Cut Terracotta Clay Bricks', cond: 'Unused Surplus', qty: '1,500 pcs', price: '₹6.90 / pc', conf: '94% match' };
+      if (hint.includes('steel') || hint.includes('tmt') || darkMetallic / total > 0.35) return { cat: 'Steel', title: 'Fe 550D TMT Reinforcement Bars', cond: 'Unused Surplus', qty: '1.2 MT', price: '₹53,600 / MT', conf: '92% match' };
+      if (hint.includes('cement') || lightNeutral / total > 0.25 || (rSum / total) > 110) return { cat: 'Cement', title: 'OPC 53 / PPC Cement Bags (50 kg)', cond: 'Sealed / Unopened', qty: '50 bags', price: '₹305 / bag', conf: '93% match' };
+      return { cat: 'Masonry', title: 'AAC Blocks / Masonry Lot', cond: 'Unused Surplus', qty: '500 blocks', price: '₹48 / block', conf: '89% match' };
+    }
+
+    function runImageAnalysis(dataUrl, hintName) {
+      uploadedPhotoDataUrl = dataUrl;
+      const preview = document.getElementById('upload-preview');
+      preview.src = dataUrl; preview.classList.remove('hidden');
+      document.getElementById('upload-placeholder').classList.add('hidden');
+      document.getElementById('ai-scan-pill').classList.remove('hidden');
+      const img = new Image();
+      img.onload = () => setTimeout(() => {
+        const res = classifyMaterialFromImage(img, hintName);
+        document.getElementById('ai-scan-pill').classList.add('hidden');
+        document.getElementById('sell-cat').value = res.cat;
+        document.getElementById('sell-cond').value = res.cond;
+        document.getElementById('sell-title').value = res.title;
+        document.getElementById('sell-qty').value = res.qty;
+        document.getElementById('sell-price').value = res.price;
+        document.getElementById('ai-detected-label').textContent = `AI Detected: ${res.title}`;
+        document.getElementById('ai-confidence').textContent = res.conf;
+        document.getElementById('ai-result-box').classList.remove('hidden');
+      }, 400);
+      img.src = dataUrl;
+    }
+
+    document.getElementById('photo-upload').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => runImageAnalysis(ev.target.result, f.name);
+      r.readAsDataURL(f);
+    });
+
+    function createSamplePhoto(type) {
+      const c = document.createElement('canvas'); c.width = 320; c.height = 180;
+      const ctx = c.getContext('2d');
+      if (type === 'bricks') {
+        ctx.fillStyle = '#c84b1f'; ctx.fillRect(0,0,320,180);
+        ctx.strokeStyle = '#e5d8c8'; ctx.lineWidth = 4;
+        for (let y = 0; y < 180; y += 36) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(320,y); ctx.stroke(); }
+      } else if (type === 'steel') {
+        ctx.fillStyle = '#2b2d30'; ctx.fillRect(0,0,320,180);
+        for (let y = 20; y < 170; y += 22) { ctx.fillStyle = '#6b7280'; ctx.fillRect(15,y,290,10); }
+      } else {
+        ctx.fillStyle = '#dcd6cc'; ctx.fillRect(0,0,320,180);
+        for (let i = 0; i < 3; i++) { ctx.fillStyle = '#c4bdb2'; ctx.fillRect(35+i*10,30+i*32,240,28); ctx.fillStyle = '#E85A1C'; ctx.fillRect(55+i*10,38+i*32,60,10); }
+      }
+      return c.toDataURL('image/png');
+    }
+
+    document.querySelectorAll('.sample-photo-btn').forEach(b => b.addEventListener('click', () => runImageAnalysis(createSamplePhoto(b.dataset.sample), b.dataset.sample)));
+
+    function renderSellerListings() {
+      const feed = document.getElementById('seller-listings-feed');
+      if (sellerOwnListings.length === 0) {
+        feed.innerHTML = `<div class="rounded-xl border border-dashed border-stone-300 p-6 text-center text-xs text-stone-500">You haven't published any surplus materials yet.</div>`;
+        return;
+      }
+      feed.innerHTML = sellerOwnListings.map(item => `
+        <div class="rounded-xl border border-stone-200 bg-white/85 p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            ${item.photo ? `<img src="${item.photo}" alt="" class="h-12 w-12 rounded-lg object-cover border border-stone-200" />` : ''}
+            <div>
+              <div class="text-sm font-semibold text-[#141414]">${item.title}</div>
+              <div class="text-xs text-stone-500">${item.loc} • ${item.qty}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-bold text-[#141414]">${item.price}</div>
+            <span class="text-[10px] font-semibold text-emerald-700">Live in Yard</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('sell-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const itemLoc = sellLocSelect.value || 'Belagavi — Tilakwadi';
+      const newItem = {
+        id: 'u-' + Date.now(), loc: itemLoc, dist: '0.2 km',
+        cat: document.getElementById('sell-cat').value,
+        title: document.getElementById('sell-title').value.trim(),
+        qty: document.getElementById('sell-qty').value.trim(),
+        price: document.getElementById('sell-price').value.trim(),
+        save: 'AI Verified Listing', cond: document.getElementById('sell-cond').value,
+        seller: 'Verified Seller', desc: `Uploaded surplus lot in ${itemLoc}.`, photo: uploadedPhotoDataUrl
+      };
+      listings.unshift(newItem);
+      sellerOwnListings.unshift(newItem);
+      renderSellerListings();
+      const st = document.getElementById('sell-status');
+      st.textContent = `Published "${newItem.title}" in ${itemLoc}!`;
+      st.classList.remove('hidden');
+      setTimeout(() => switchView('view-seller-listings'), 800);
+    });
+
+    document.getElementById('seller-add-another-btn').addEventListener('click', () => switchView('view-seller-upload'));
+    document.getElementById('logo-home-btn').addEventListener('click', () => {
+      switchView(userRole === 'seller' ? 'view-seller-upload' : 'view-buyer-city');
+    });
+
+    // =========================================================================
+    // 6. THREE.JS 3D CONSTRUCTION MATERIAL YARD (Background Animation Intact)
+    // =========================================================================
+    const canvas = document.getElementById('spatial-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0d0d0d);
+    scene.fog = new THREE.FogExp2(0x0d0d0d, 0.022);
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 140);
+    camera.position.set(11, 5.2, 14);
+
+    scene.add(new THREE.AmbientLight(0xfff5e8, 0.48));
+    const sun = new THREE.DirectionalLight(0xffdfb8, 1.35);
+    sun.position.set(14, 20, 12);
+    scene.add(sun);
+
+    const yardGroup = new THREE.Group();
+    scene.add(yardGroup);
+
+    const wireMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
+    const orangeWire = new THREE.LineBasicMaterial({ color: 0xe85a1c, transparent: true, opacity: 0.8 });
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0xe8e2d7, roughness: 0.9, transparent: true, opacity: 0 });
+    const brickMat = new THREE.MeshStandardMaterial({ color: 0xe85a1c, roughness: 0.65, transparent: true, opacity: 0 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0x3b3b3b, metalness: 0.45, roughness: 0.5, transparent: true, opacity: 0 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0xc8a97e, roughness: 0.8, transparent: true, opacity: 0 });
+
+    function addYardBox(w, h, d, x, y, z, mat, isOrange = false) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      yardGroup.add(mesh);
+      const line = new THREE.LineSegments(new THREE.EdgesGeometry(geo), isOrange ? orangeWire : wireMat);
+      line.position.set(x, y, z);
+      yardGroup.add(line);
+    }
+
+    addYardBox(28, 0.25, 22, 0, -0.12, 0, concreteMat);
+    const grid = new THREE.GridHelper(28, 28, 0x444444, 0x242424);
+    grid.position.y = 0.02;
+    yardGroup.add(grid);
+
+    for (let z = -8; z <= 8; z += 5.5) {
+      addYardBox(0.35, 8.5, 0.35, -10, 4.25, z, steelMat);
+      addYardBox(0.35, 8.5, 0.35, 10, 4.25, z, steelMat);
+      addYardBox(20.4, 0.4, 0.35, 0, 8.5, z, steelMat);
+    }
+    for (let p = 0; p < 3; p++) {
+      addYardBox(2.4, 0.18, 1.8, -5.5 + p * 3.0, 0.1, -3.5, woodMat);
+      addYardBox(2.2, 1.35, 1.6, -5.5 + p * 3.0, 0.86, -3.5, brickMat, p === 1);
+    }
+    for (let row = 0; row < 4; row++) {
+      addYardBox(2.5, 0.32, 1.7, -1.0, 0.2 + row * 0.34, 2.2, concreteMat);
+      addYardBox(2.5, 0.32, 1.7, 2.0, 0.2 + row * 0.34, 2.2, concreteMat);
+    }
+    addYardBox(0.25, 2.6, 5.5, 6.2, 1.3, 0.5, steelMat);
+    for (let r = 0; r < 5; r++) {
+      const cylGeo = new THREE.CylinderGeometry(0.11, 0.11, 6.5, 10);
+      cylGeo.rotateX(Math.PI / 2);
+      const bar = new THREE.Mesh(cylGeo, steelMat);
+      bar.position.set(5.4 + r * 0.35, 0.65 + (r % 2) * 0.4, 0.5);
+      yardGroup.add(bar);
+      const barWire = new THREE.LineSegments(new THREE.EdgesGeometry(cylGeo), r === 2 ? orangeWire : wireMat);
+      barWire.position.copy(bar.position);
+      yardGroup.add(barWire);
+    }
+
+    const pCount = 550;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(pCount * 3);
+    for (let i = 0; i < pCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 26;
+      pPos[i * 3 + 1] = Math.random() * 10;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 20;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({ color: 0xe85a1c, size: 0.09, transparent: true, opacity: 0.8 });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    const CAMERA_STATES = [
+      { pos: [11.5, 5.0, 14.5], look: [0, 2.8, 0], bg: new THREE.Color(0x0d0d0d), solid: 0.0, wire: 0.44, p: 0.85, dark: true },
+      { pos: [-2.5, 4.2, 11.5], look: [-1.0, 1.4, -1.0], bg: new THREE.Color(0xf2ede4), solid: 0.94, wire: 0.12, p: 0.18, dark: false },
+      { pos: [9.5, 4.0, 8.5], look: [3.5, 1.5, 0.5], bg: new THREE.Color(0xefe8dc), solid: 0.94, wire: 0.12, p: 0.15, dark: false },
+      { pos: [0.0, 7.5, 15.0], look: [0, 2.2, 0], bg: new THREE.Color(0xf4efe6), solid: 0.94, wire: 0.10, p: 0.12, dark: false }
+    ];
+
+    const lookVec = new THREE.Vector3(0, 2.8, 0);
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 0.85;
+      my = (e.clientY / window.innerHeight - 0.5) * 0.45;
+    }, { passive: true });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const st = CAMERA_STATES[getCameraIndexForView(currentViewId)];
+      camera.position.x += (st.pos[0] + mx - camera.position.x) * 0.05;
+      camera.position.y += (st.pos[1] - my - camera.position.y) * 0.05;
+      camera.position.z += (st.pos[2] - camera.position.z) * 0.05;
+      lookVec.x += (st.look[0] - lookVec.x) * 0.05;
+      lookVec.y += (st.look[1] - lookVec.y) * 0.05;
+      lookVec.z += (st.look[2] - lookVec.z) * 0.05;
+      camera.lookAt(lookVec);
+
+      scene.background.lerp(st.bg, 0.06);
+      scene.fog.color.copy(scene.background);
+      concreteMat.opacity += (st.solid - concreteMat.opacity) * 0.06;
+      brickMat.opacity += (st.solid - brickMat.opacity) * 0.06;
+      steelMat.opacity += (st.solid - steelMat.opacity) * 0.06;
+      woodMat.opacity += (st.solid - woodMat.opacity) * 0.06;
+      wireMat.opacity += (st.wire - wireMat.opacity) * 0.06;
+      pMat.opacity += (st.p - pMat.opacity) * 0.06;
+
+      particles.rotation.y += 0.0006;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    let lastWheelTime = 0;
+    window.addEventListener('wheel', (e) => {
+      if (!authModal.classList.contains('hidden')) return;
+      const scrollable = e.target.closest('#listings-feed, #buyer-loc-dropdown, .overflow-y-auto');
+      if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 2) {
+        const atTop = scrollable.scrollTop <= 0 && e.deltaY < 0;
+        const atBottom = scrollable.scrollTop + scrollable.clientHeight >= scrollable.scrollHeight - 2 && e.deltaY > 0;
+        if (!atTop && !atBottom) return;
+      }
+      const now = performance.now();
+      if (now - lastWheelTime < 550) return;
+      if (Math.abs(e.deltaY) > 20) {
+        lastWheelTime = now;
+        const views = getActiveViewsList();
+        const idx = views.findIndex(v => v.id === currentViewId);
+        if (e.deltaY > 0 && idx < views.length - 1) switchView(views[idx + 1].id);
+        else if (e.deltaY < 0 && idx > 0) switchView(views[idx - 1].id);
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    renderDock();
+    renderListings();
+    renderReservations();
+    renderSellerListings();
+  </script>
+</body>
+</html>
