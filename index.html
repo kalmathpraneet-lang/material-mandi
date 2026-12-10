@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Material Mandi — Belagavi &amp; Karnataka Construction Material Resale</title>
+  <title>Material Mandi — All-Karnataka Construction Material Reseller</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -16,9 +16,9 @@
       height: 100%;
       height: 100dvh;
       overflow: hidden;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #0d0d0d;
-      color: #141414;
+      color: #111113;
       -webkit-tap-highlight-color: transparent;
     }
     button { touch-action: manipulation; }
@@ -29,7 +29,11 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.03em;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
     }
     .scene-panel {
       transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -47,18 +51,33 @@
       transform: translateY(0px);
     }
     .paper-card {
-      background: rgba(250, 248, 244, 0.93);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      box-shadow: 0 24px 60px rgba(20, 20, 20, 0.14);
+      background: linear-gradient(145deg, rgba(255, 253, 249, 0.72), rgba(246, 241, 233, 0.56));
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      box-shadow:
+        0 24px 64px rgba(18, 18, 18, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -1px 0 rgba(20, 20, 20, 0.05);
     }
     .dark-glass {
-      background: rgba(18, 18, 18, 0.90);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, rgba(32, 32, 35, 0.66), rgba(16, 16, 18, 0.56));
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 28px 72px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .apple-dock-glass {
+      background: linear-gradient(180deg, rgba(32, 32, 36, 0.66), rgba(18, 18, 20, 0.58));
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
     .custom-scroll::-webkit-scrollbar { width: 5px; }
     .custom-scroll::-webkit-scrollbar-thumb { background: rgba(20,20,20,0.18); border-radius: 99px; }
@@ -80,9 +99,9 @@
       </button>
 
       <div class="pointer-events-auto hidden sm:flex items-center gap-2">
-        <button id="header-city-pill" type="button" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-200 backdrop-blur-md transition hover:border-[#E85A1C]">
+        <button id="header-city-pill" type="button" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-100 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:border-[#E85A1C]">
           <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#E85A1C]"></span>
-          <span id="header-loc-text">Belagavi — Tilakwadi</span>
+          <span id="header-loc-text">Bengaluru — Indiranagar</span>
         </button>
         <div id="header-user-pill" class="hidden items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-[11px] font-medium text-stone-200 backdrop-blur-md">
           <span id="header-role-badge" class="text-[#E85A1C] font-semibold uppercase">Buyer</span>
@@ -92,7 +111,7 @@
       </div>
 
       <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="header-login-btn" type="button" class="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-medium text-white backdrop-blur-md transition hover:border-[#E85A1C] hover:bg-[#E85A1C]">
+        <button id="header-login-btn" type="button" class="rounded-full border border-white/25 bg-white/12 px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-white backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] transition hover:border-[#E85A1C] hover:bg-[#E85A1C]">
           Login
         </button>
         <button id="header-sell-btn" type="button" class="rounded-full bg-[#E85A1C] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold text-white transition hover:bg-[#d14e15]">
@@ -103,7 +122,7 @@
     <div class="sm:hidden flex justify-center px-3 pb-1 pointer-events-none">
       <button id="mobile-city-pill" type="button" class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.12em] text-stone-200 backdrop-blur-md">
         <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#E85A1C]"></span>
-        <span id="mobile-loc-text">Belagavi — Tilakwadi</span>
+        <span id="mobile-loc-text">Bengaluru — Indiranagar</span>
       </button>
     </div>
   </header>
@@ -114,40 +133,50 @@
   <section id="view-buyer-city" class="scene-panel scene-visible fixed inset-0 z-10 overflow-y-auto flex items-start sm:items-center pt-24 pb-24 sm:py-20">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-6 text-[#F5F3EF]">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#E85A1C]">Belagavi Launch • Karnataka Exchange</p>
-        <h1 class="font-editorial mt-2.5 text-3xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05]">
-          Browse surplus <span class="italic font-normal text-[#E85A1C]">materials</span> near your site.
+        <div class="flex items-center gap-3 text-[11px] font-mono-tech uppercase tracking-[0.18em] text-stone-400">
+          <span class="text-[#E85A1C] font-semibold">01 /</span>
+          <span>All Over Karnataka</span>
+          <span class="hidden sm:inline-block h-[1px] w-14 bg-white/25"></span>
+        </div>
+        <h1 class="font-editorial mt-3 text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[0.95] text-white">
+          All Construction<br/>
+          Materials<br/>
+          <span class="text-[#8A8D93]">Resale Yard</span>
         </h1>
-        <p class="mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-stone-300">
-          See live surplus cement, TMT steel, bricks, and tiles across Belagavi and Karnataka without logging in—sign in only when you're ready to buy or sell.
+        <p class="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-stone-300">
+          Karnataka's marketplace for all construction materials—cement, TMT steel, bricks, sand, tiles, timber, and plumbing. Browse freely across all 31 districts; sign in only to buy or sell.
         </p>
+        <div class="mt-4 flex items-center gap-4 text-[10px] font-mono-tech uppercase tracking-[0.16em] text-stone-400">
+          <span>{ M } KARNATAKA • 31 DISTRICTS</span>
+          <span class="h-1 w-1 rounded-full bg-[#E85A1C]"></span>
+          <span>Swipe or Scroll 3D</span>
+        </div>
       </div>
 
       <div class="lg:col-span-6 flex lg:justify-end">
         <div class="dark-glass w-full max-w-md rounded-2xl p-4 sm:p-6 text-white space-y-3.5 sm:space-y-4">
           <div>
-            <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Step 1 — Pick Your Location</p>
-            <h2 class="font-editorial text-2xl font-semibold mt-1">Belagavi &amp; Karnataka Hubs</h2>
+            <h2 class="font-editorial text-2xl font-semibold">Pick Your Location</h2>
           </div>
 
           <div class="relative">
-            <input id="buyer-loc-search" type="text" autocomplete="off" value="Belagavi — Tilakwadi" placeholder="Search Tilakwadi, Udyambag, Hindwadi, Gokak, or Karnataka..." class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+            <input id="buyer-loc-search" type="text" autocomplete="off" value="Bengaluru — Indiranagar" placeholder="Search any city or district across Karnataka..." class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
             <div id="buyer-loc-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-48 overflow-y-auto dark-scroll rounded-xl border border-white/15 bg-[#161616] p-1.5 shadow-2xl z-40"></div>
           </div>
 
           <div id="buyer-loc-chips" class="flex flex-wrap gap-1.5">
-            <button type="button" data-loc="Belagavi — Tilakwadi" class="buyer-chip rounded-full bg-[#E85A1C] px-2.5 py-1 text-[11px] font-medium text-white">Tilakwadi</button>
-            <button type="button" data-loc="Belagavi — Udyambag" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Udyambag</button>
-            <button type="button" data-loc="Belagavi — Hindwadi" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Hindwadi</button>
-            <button type="button" data-loc="Belagavi — Shahapur" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Shahapur</button>
-            <button type="button" data-loc="Belagavi — Kakati" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Kakati</button>
-            <button type="button" data-loc="Gokak — Belagavi Dist" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Gokak</button>
-            <button type="button" data-loc="Bengaluru — Indiranagar" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Bengaluru</button>
+            <button type="button" data-loc="Bengaluru — Indiranagar" class="buyer-chip rounded-full bg-[#E85A1C] px-2.5 py-1 text-[11px] font-medium text-white">Bengaluru</button>
+            <button type="button" data-loc="Mysuru — Vijayanagar" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Mysuru</button>
+            <button type="button" data-loc="Mangaluru — Bejai" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Mangaluru</button>
             <button type="button" data-loc="Hubballi — Vidyanagar" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Hubballi</button>
+            <button type="button" data-loc="Belagavi — Tilakwadi" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Belagavi</button>
+            <button type="button" data-loc="Kalaburagi — Sedam Road" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Kalaburagi</button>
+            <button type="button" data-loc="Shivamogga — Vinoba Nagar" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Shivamogga</button>
+            <button type="button" data-loc="Ballari — Cantonment" class="buyer-chip rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-300 hover:border-white/40">Ballari</button>
           </div>
 
           <button id="buyer-go-yard-btn" type="button" class="w-full rounded-xl bg-[#E85A1C] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#d14e15]">
-            Browse Materials in Tilakwadi →
+            Browse Materials in Indiranagar →
           </button>
         </div>
       </div>
@@ -167,7 +196,7 @@
               <span id="area-count-badge" class="rounded-full bg-[#141414] px-2.5 py-0.5 text-[10px] font-semibold text-white">0 lots listed</span>
             </div>
             <h2 id="yard-heading" class="font-editorial text-2xl sm:text-3xl font-semibold text-[#141414] mt-0.5">
-              Surplus in <span class="italic font-normal">Belagavi — Tilakwadi</span>
+              Surplus in <span class="italic font-normal">Bengaluru — Indiranagar</span>
             </h2>
           </div>
           <button id="buyer-change-city-btn" type="button" class="rounded-full border border-stone-300 bg-white px-3 py-1 text-[11px] font-medium text-stone-700 hover:border-[#E85A1C] hover:text-[#E85A1C]">
@@ -182,6 +211,8 @@
             <button type="button" data-cat="Cement" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Cement</button>
             <button type="button" data-cat="Steel" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Steel</button>
             <button type="button" data-cat="Masonry" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Bricks</button>
+            <button type="button" data-cat="Tiles" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Tiles &amp; Wood</button>
+            <button type="button" data-cat="Aggregates" class="yard-cat shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-medium text-stone-600">Sand &amp; Pipes</button>
           </div>
         </div>
 
@@ -289,6 +320,7 @@
                 <option value="Steel">Steel / TMT</option>
                 <option value="Masonry">Bricks &amp; Blocks</option>
                 <option value="Tiles">Tiles &amp; Wood</option>
+                <option value="Aggregates">Sand, Jelly &amp; Pipes</option>
               </select>
             </div>
             <div>
@@ -318,7 +350,7 @@
           </div>
 
           <div>
-            <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Item Pickup Location (Belagavi / Karnataka)</label>
+            <label class="block text-[10px] uppercase tracking-[0.14em] text-stone-400">Item Pickup Location (All Over Karnataka)</label>
             <select id="sell-location" class="mt-1 w-full rounded-lg border border-white/15 bg-stone-900 px-2.5 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none"></select>
           </div>
 
@@ -359,7 +391,7 @@
         <div class="border-b border-stone-200/80 pb-4">
           <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">About Material Mandi</p>
           <h2 class="font-editorial mt-1 text-3xl sm:text-4xl font-semibold text-[#141414]">
-            Built in <span class="italic font-normal text-[#E85A1C]">Belagavi</span> for every construction site in Karnataka.
+            Reselling <span class="text-[#E85A1C]">all construction materials</span> across Karnataka.
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-stone-600 max-w-3xl">
             Every construction project ends with leftover cement bags, uncut TMT steel, extra bricks, and boxed tiles. Material Mandi gives contractors, builders, and homeowners a trusted local exchange to recover value on surplus materials while helping nearby sites buy verified stock at lower cost.
@@ -369,8 +401,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="rounded-xl border border-stone-200/80 bg-white/75 p-4">
             <div class="text-xs font-bold text-[#E85A1C]">01 • LAUNCH HUB</div>
-            <div class="font-editorial text-xl font-semibold mt-1">Belagavi First</div>
-            <p class="mt-1.5 text-xs leading-relaxed text-stone-600">Covering Tilakwadi, Udyambag, Hindwadi, Shahapur, Kakati, and all Belagavi taluks before scaling across Karnataka.</p>
+            <div class="font-editorial text-xl font-semibold mt-1">All 31 Districts</div>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-600">Connecting builders, contractors, and homeowners across Bengaluru, Mysuru, Mangaluru, Hubballi-Dharwad, Belagavi, Kalaburagi, and every Karnataka taluk.</p>
           </div>
           <div class="rounded-xl border border-stone-200/80 bg-white/75 p-4">
             <div class="text-xs font-bold text-[#E85A1C]">02 • AI VERIFIED</div>
@@ -420,15 +452,22 @@
       </div>
 
       <form id="auth-form" class="space-y-3">
-        <div id="phone-field">
+        <div id="phone-field" class="space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="auth-first-name" type="text" required placeholder="First Name" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-stone-400 focus:border-[#E85A1C] focus:outline-none" />
+            <input id="auth-surname" type="text" required placeholder="Surname" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white placeholder-stone-400 focus:border-[#E85A1C] focus:outline-none" />
+          </div>
           <div class="flex rounded-xl border border-white/15 bg-white/5 overflow-hidden focus-within:border-[#E85A1C]">
             <span class="px-3 py-2.5 text-xs font-semibold text-stone-400 border-r border-white/10">+91</span>
             <input id="auth-phone" type="tel" maxlength="10" value="9845012345" placeholder="10-digit mobile number" class="w-full bg-transparent px-3 py-2.5 text-sm text-white placeholder-stone-500 focus:outline-none" />
           </div>
         </div>
 
-        <div id="email-field" class="hidden">
-          <input id="auth-email" type="email" placeholder="name@firm.com" class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+        <div id="email-field" class="hidden space-y-1.5">
+          <input id="auth-email" type="email" placeholder="e.g. rahul.patil@gmail.com" class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-stone-400 focus:border-[#E85A1C] focus:outline-none" />
+          <div id="email-name-preview" class="hidden text-[11px] text-stone-300 px-1">
+            Auto-detected name: <span id="email-name-val" class="font-semibold text-[#E85A1C]"></span>
+          </div>
         </div>
 
         <div id="otp-row" class="hidden space-y-1.5">
@@ -446,9 +485,128 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- PROTOTYPE PAYMENT GATEWAY MODAL (UPI / Card / NetBanking / Site Pay)  -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-3 sm:p-4 backdrop-blur-sm">
+    <div class="dark-glass w-full max-w-md max-h-[90dvh] overflow-y-auto dark-scroll rounded-2xl p-5 sm:p-6 text-white space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E85A1C]">Material Mandi • Safe Checkout</p>
+          <h3 class="font-editorial text-2xl font-semibold mt-0.5">Prototype Payment Gateway</h3>
+        </div>
+        <button id="close-payment-modal" type="button" class="rounded-full p-1 text-stone-400 hover:bg-white/10 hover:text-white">✕</button>
+      </div>
+
+      <div id="pay-checkout-body" class="space-y-4">
+        <!-- Lot Summary -->
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div id="pay-item-title" class="text-sm font-semibold text-white"></div>
+              <div id="pay-item-loc" class="text-[11px] text-stone-400"></div>
+            </div>
+            <span id="pay-item-qty" class="shrink-0 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-stone-200"></span>
+          </div>
+          <div class="flex items-center justify-between pt-1.5 border-t border-white/10 text-xs">
+            <span class="text-stone-400">Listed Rate</span>
+            <span id="pay-item-rate" class="font-semibold text-white"></span>
+          </div>
+        </div>
+
+        <!-- Token vs Full -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-paytype="token" class="pay-type-btn rounded-xl border border-[#E85A1C] bg-[#E85A1C]/20 p-2.5 text-left transition">
+            <div class="text-xs font-semibold text-white">₹500 Booking Token</div>
+            <div class="text-[10px] text-stone-300">Lock lot • Pay rest at site</div>
+          </button>
+          <button type="button" data-paytype="full" class="pay-type-btn rounded-xl border border-white/15 bg-white/5 p-2.5 text-left transition">
+            <div class="text-xs font-semibold text-white">Full Lot Escrow</div>
+            <div class="text-[10px] text-stone-400">Held until pickup</div>
+          </button>
+        </div>
+
+        <!-- Payment Method Tabs -->
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.16em] text-stone-400 mb-2">Select Payment Method</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" data-pm="upi" class="pm-tab rounded-lg border border-[#E85A1C] bg-[#E85A1C]/20 py-2 text-[11px] font-semibold text-white">UPI</button>
+            <button type="button" data-pm="card" class="pm-tab rounded-lg border border-white/15 bg-white/5 py-2 text-[11px] font-medium text-stone-300">Card</button>
+            <button type="button" data-pm="netbanking" class="pm-tab rounded-lg border border-white/15 bg-white/5 py-2 text-[11px] font-medium text-stone-300">NetBank</button>
+            <button type="button" data-pm="cod" class="pm-tab rounded-lg border border-white/15 bg-white/5 py-2 text-[11px] font-medium text-stone-300">Site Pay</button>
+          </div>
+        </div>
+
+        <!-- Method Panels -->
+        <form id="payment-form" class="space-y-3">
+          <div id="pm-panel-upi" class="space-y-2.5">
+            <div class="flex gap-1.5">
+              <button type="button" class="upi-chip rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-200 hover:border-[#E85A1C]">GPay</button>
+              <button type="button" class="upi-chip rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-200 hover:border-[#E85A1C]">PhonePe</button>
+              <button type="button" class="upi-chip rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-200 hover:border-[#E85A1C]">Paytm</button>
+              <button type="button" class="upi-chip rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-stone-200 hover:border-[#E85A1C]">BHIM</button>
+            </div>
+            <input id="pay-upi-id" type="text" value="sitebuilder@okicici" placeholder="yourname@upi" class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-xs text-white placeholder-stone-500 focus:border-[#E85A1C] focus:outline-none" />
+          </div>
+
+          <div id="pm-panel-card" class="hidden space-y-2">
+            <input id="pay-card-num" type="text" value="4532 8910 2214 8842" placeholder="Card Number" class="w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="12/28" placeholder="MM/YY" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none" />
+              <input type="password" value="123" maxlength="3" placeholder="CVV" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs text-white focus:border-[#E85A1C] focus:outline-none" />
+            </div>
+          </div>
+
+          <div id="pm-panel-netbanking" class="hidden">
+            <select id="pay-bank" class="w-full rounded-xl border border-white/15 bg-stone-900 px-3 py-2.5 text-xs text-white focus:border-[#E85A1C] focus:outline-none">
+              <option>State Bank of India (SBI)</option>
+              <option>Karnataka Bank</option>
+              <option>HDFC Bank</option>
+              <option>ICICI Bank</option>
+              <option>Axis Bank</option>
+            </select>
+          </div>
+
+          <div id="pm-panel-cod" class="hidden rounded-xl border border-white/10 bg-white/5 p-3 text-xs text-stone-300">
+            Zero upfront payment. Inspect the material quality at the Karnataka pickup yard and pay directly via UPI or cash.
+          </div>
+
+          <button id="pay-submit-btn" type="submit" class="w-full rounded-xl bg-[#E85A1C] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition hover:bg-[#d14e15]">
+            Pay ₹500 Token &amp; Confirm →
+          </button>
+          <p class="text-center text-[10px] text-stone-400">Demo Payment Gateway • No real money is charged</p>
+        </form>
+      </div>
+
+      <!-- Processing State -->
+      <div id="pay-processing" class="hidden py-8 text-center space-y-3">
+        <div class="mx-auto h-9 w-9 animate-spin rounded-full border-2 border-white/20 border-t-[#E85A1C]"></div>
+        <div class="text-sm font-semibold text-white">Verifying with payment gateway...</div>
+        <div class="text-xs text-stone-400">Securing your material lot in Karnataka</div>
+      </div>
+
+      <!-- Success Receipt -->
+      <div id="pay-success" class="hidden space-y-4">
+        <div class="rounded-xl border border-emerald-400/30 bg-emerald-500/15 p-4 text-center space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300">Payment Successful</div>
+          <div id="pay-receipt-title" class="text-base font-bold text-white"></div>
+          <div id="pay-receipt-meta" class="text-xs text-emerald-100"></div>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/5 p-3.5 text-xs space-y-1.5">
+          <div class="flex justify-between"><span class="text-stone-400">Transaction ID</span><span id="pay-receipt-txn" class="font-mono font-semibold text-white"></span></div>
+          <div class="flex justify-between"><span class="text-stone-400">Yard Pickup PIN</span><span id="pay-receipt-pin" class="font-mono font-bold text-[#E85A1C]"></span></div>
+          <div class="flex justify-between"><span class="text-stone-400">Method</span><span id="pay-receipt-method" class="text-white"></span></div>
+        </div>
+        <button id="pay-done-btn" type="button" class="w-full rounded-xl bg-[#E85A1C] py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#d14e15]">
+          View My Reservations →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Bottom Pill Navigation Dock (Always Visible) -->
   <nav id="bottom-dock" aria-label="Workspace navigation" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-auto w-[calc(100%-1.25rem)] max-w-fit">
-    <div id="dock-items" class="flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full border border-white/15 bg-[#141414]/92 px-2 py-1.5 text-[11px] sm:text-xs font-medium text-stone-300 shadow-2xl backdrop-blur-md"></div>
+    <div id="dock-items" class="apple-dock-glass flex items-center gap-1 overflow-x-auto no-scrollbar rounded-full px-2 py-1.5 text-[11px] sm:text-xs font-medium text-stone-200"></div>
   </nav>
 
   <script>
@@ -568,11 +726,11 @@
     });
 
     const INITIAL_LISTINGS = [
-      { id: 'bg1', loc: 'Belagavi — Tilakwadi', dist: '1.2 km', cat: 'Cement', title: 'ACC Suraksha PPC Cement (Sealed)', qty: '85 bags', price: '₹302 / bag', save: 'Save 18% vs retail', cond: 'Sealed / Unopened', seller: 'Malaprabha Civil Works', desc: 'Dry-stored unopened batch from RPD Cross residential slab; ready for immediate pickup.', photo: '' },
-      { id: 'bg2', loc: 'Belagavi — Udyambag', dist: '2.4 km', cat: 'Steel', title: 'JSW Fe 550D 12mm & 16mm TMT Rebar', qty: '2.4 MT', price: '₹53,600 / MT', save: 'Save 16% vs retail', cond: 'Unused Surplus', seller: 'Udyambag Fab & Infra', desc: 'Full 12m straight lengths leftover from industrial shed fabrication in Udyambag.', photo: '' },
-      { id: 'bg3', loc: 'Belagavi — Hindwadi', dist: '1.6 km', cat: 'Masonry', title: 'Khanapur Kiln Wire-Cut Red Bricks', qty: '2,600 pcs', price: '₹6.90 / pc', save: 'Save 22% vs retail', cond: 'Unused Surplus', seller: 'Hindwadi Builders', desc: 'Clean, even-fired terracotta bricks stacked on site near Vaccine Depot.', photo: '' },
-      { id: 'bg4', loc: 'Belagavi — Shahapur', dist: '2.1 km', cat: 'Masonry', title: '6-inch AAC Lightweight Blocks', qty: '540 blocks', price: '₹48 / block', save: 'Save 21% vs retail', cond: 'Unused Surplus', seller: 'Khasbag Erectors', desc: 'Surplus partition blocks stored dry on ground floor.', photo: '' },
-      { id: 'bg5', loc: 'Belagavi — Kakati', dist: '4.5 km', cat: 'Cement', title: 'UltraTech OPC 53 Grade (50 kg)', qty: '120 bags', price: '₹310 / bag', save: 'Save 17% vs retail', cond: 'Sealed / Unopened', seller: 'Kakati Industrial Yard', desc: 'Palletized surplus cement from warehouse foundation work.', photo: '' }
+      { id: 'ka1', loc: 'Bengaluru — Indiranagar', dist: '1.4 km', cat: 'Cement', title: 'UltraTech OPC 53 Grade Cement (Sealed)', qty: '110 bags', price: '₹308 / bag', save: 'Save 18% vs retail', cond: 'Sealed / Unopened', seller: 'Cauvery Civil Works', desc: 'Dry-stored unopened batch from residential slab work; ready for immediate pickup.', photo: '' },
+      { id: 'ka2', loc: 'Mysuru — Vijayanagar', dist: '2.2 km', cat: 'Steel', title: 'JSW Fe 550D 12mm & 16mm TMT Rebar', qty: '2.4 MT', price: '₹53,600 / MT', save: 'Save 16% vs retail', cond: 'Unused Surplus', seller: 'Mysuru Fab & Infra', desc: 'Full 12m straight lengths leftover from commercial structure fabrication.', photo: '' },
+      { id: 'ka3', loc: 'Mangaluru — Bejai', dist: '1.8 km', cat: 'Tiles', title: 'Kajaria 2x4 Vitrified Floor Tiles', qty: '48 boxes', price: '₹42 / sq.ft', save: 'Save 24% vs retail', cond: 'Sealed / Unopened', seller: 'Coastal Interiors', desc: 'Factory-sealed matching batch leftover from apartment lobby finish.', photo: '' },
+      { id: 'ka4', loc: 'Hubballi — Vidyanagar', dist: '2.1 km', cat: 'Masonry', title: 'Wire-Cut Red Bricks & AAC Blocks', qty: '2,600 pcs', price: '₹6.90 / pc', save: 'Save 22% vs retail', cond: 'Unused Surplus', seller: 'Dharwad Erectors', desc: 'Clean, even-fired terracotta bricks stacked on pallet.', photo: '' },
+      { id: 'ka5', loc: 'Belagavi — Tilakwadi', dist: '1.5 km', cat: 'Aggregates', title: 'Washed M-Sand & 20mm Aggregate + UPVC Pipes', qty: '3.5 Units', price: '₹3,200 / unit', save: 'Save 19% vs retail', cond: 'Unused Surplus', seller: 'Malaprabha Builders', desc: 'Clean washed M-sand and Ashirvad UPVC plumbing pipes from site surplus.', photo: '' }
     ];
 
     let listings = [...INITIAL_LISTINGS];
@@ -586,7 +744,7 @@
     let otpSent = false;
     let pendingAction = null; // 'reserve' | 'sell' | null
 
-    let selectedLocation = 'Belagavi — Tilakwadi';
+    let selectedLocation = 'Bengaluru — Indiranagar';
     let activeCategory = 'All';
     let activeListingId = 'bg1';
     let currentViewId = 'view-buyer-city';
@@ -647,10 +805,33 @@
       b.addEventListener('click', () => { modalRole = b.dataset.role; updateModalUI(); });
     });
 
+    function extractNameFromEmail(emailStr) {
+      const local = (emailStr || '').split('@')[0] || '';
+      const parts = local.replace(/[0-9]+/g, ' ').split(/[._\-+\s]+/).filter(Boolean);
+      if (parts.length === 0) return 'Material Partner';
+      return parts.map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join(' ');
+    }
+
+    let currentUserName = 'Verified Partner';
+
+    document.getElementById('auth-email').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      const box = document.getElementById('email-name-preview');
+      if (val.includes('@') || val.length >= 3) {
+        document.getElementById('email-name-val').textContent = extractNameFromEmail(val);
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    });
+
     document.getElementById('method-phone-btn').addEventListener('click', () => {
       authMethod = 'phone';
       document.getElementById('phone-field').classList.remove('hidden');
       document.getElementById('email-field').classList.add('hidden');
+      document.getElementById('auth-first-name').required = true;
+      document.getElementById('auth-surname').required = true;
+      document.getElementById('auth-email').required = false;
       document.getElementById('method-phone-btn').className = 'rounded-md bg-[#E85A1C] px-2 py-0.5 font-semibold text-white';
       document.getElementById('method-email-btn').className = 'rounded-md px-2 py-0.5 text-stone-300';
     });
@@ -659,6 +840,9 @@
       authMethod = 'email';
       document.getElementById('email-field').classList.remove('hidden');
       document.getElementById('phone-field').classList.add('hidden');
+      document.getElementById('auth-first-name').required = false;
+      document.getElementById('auth-surname').required = false;
+      document.getElementById('auth-email').required = true;
       document.getElementById('method-email-btn').className = 'rounded-md bg-[#E85A1C] px-2 py-0.5 font-semibold text-white';
       document.getElementById('method-phone-btn').className = 'rounded-md px-2 py-0.5 text-stone-300';
     });
@@ -673,9 +857,15 @@
       }
       isLoggedIn = true;
       userRole = modalRole;
-      const ident = authMethod === 'phone'
-        ? '+91 ' + (document.getElementById('auth-phone').value.trim() || '9845012345')
-        : (document.getElementById('auth-email').value.trim() || 'partner@materialmandi.in');
+      if (authMethod === 'phone') {
+        const fn = document.getElementById('auth-first-name').value.trim();
+        const sn = document.getElementById('auth-surname').value.trim();
+        currentUserName = `${fn} ${sn}`.trim() || 'Verified User';
+      } else {
+        const em = document.getElementById('auth-email').value.trim() || 'partner@materialmandi.in';
+        currentUserName = extractNameFromEmail(em);
+      }
+      const ident = currentUserName;
 
       document.getElementById('header-user-id').textContent = ident;
       document.getElementById('header-role-badge').textContent = userRole === 'buyer' ? 'Buyer' : 'Seller';
@@ -687,8 +877,7 @@
       renderDock();
 
       if (pendingAction === 'reserve') {
-        completeReservation();
-        switchView('view-buyer-yard');
+        openPaymentModal();
       } else if (userRole === 'seller' || pendingAction === 'sell') {
         userRole = 'seller';
         document.getElementById('header-role-badge').textContent = 'Seller';
@@ -766,7 +955,7 @@
 
       const cityPill = document.getElementById('header-city-pill');
       cityPill.className = dark
-        ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/35 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-200 backdrop-blur-md transition hover:border-[#E85A1C]'
+        ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-100 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition hover:border-[#E85A1C]'
         : 'inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white/85 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-stone-700 backdrop-blur-md transition hover:border-[#E85A1C]';
 
       const loginBtn = document.getElementById('header-login-btn');
@@ -887,23 +1076,128 @@
       document.getElementById('reserve-msg').classList.add('hidden');
     }
 
-    function completeReservation() {
-      const item = listings.find(x => x.id === activeListingId);
+    const paymentModal = document.getElementById('payment-modal');
+    let selectedPayType = 'token';
+    let selectedPayMethod = 'upi';
+
+    function updatePayButtonLabel() {
+      const btn = document.getElementById('pay-submit-btn');
+      if (selectedPayMethod === 'cod') {
+        btn.textContent = 'Confirm Site Pickup (Pay Later) →';
+      } else if (selectedPayType === 'token') {
+        btn.textContent = 'Pay ₹500 Token & Confirm →';
+      } else {
+        const item = listings.find(x => x.id === activeListingId);
+        btn.textContent = `Pay Full Escrow (${item ? item.price : 'Lot'}) →`;
+      }
+    }
+
+    function openPaymentModal() {
+      const item = listings.find(x => x.id === activeListingId) || listings[0];
       if (!item) return;
+      document.getElementById('pay-item-title').textContent = item.title;
+      document.getElementById('pay-item-loc').textContent = item.loc;
+      document.getElementById('pay-item-qty').textContent = item.qty;
+      document.getElementById('pay-item-rate').textContent = item.price;
+      document.getElementById('pay-checkout-body').classList.remove('hidden');
+      document.getElementById('pay-processing').classList.add('hidden');
+      document.getElementById('pay-success').classList.add('hidden');
+      updatePayButtonLabel();
+      paymentModal.classList.remove('hidden');
+      paymentModal.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      paymentModal.classList.add('hidden');
+      paymentModal.classList.remove('flex');
+    }
+
+    document.getElementById('close-payment-modal').addEventListener('click', closePaymentModal);
+
+    document.querySelectorAll('.pay-type-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        selectedPayType = b.dataset.paytype;
+        document.querySelectorAll('.pay-type-btn').forEach(btn => {
+          btn.className = btn === b
+            ? 'pay-type-btn rounded-xl border border-[#E85A1C] bg-[#E85A1C]/20 p-2.5 text-left transition'
+            : 'pay-type-btn rounded-xl border border-white/15 bg-white/5 p-2.5 text-left transition';
+        });
+        updatePayButtonLabel();
+      });
+    });
+
+    document.querySelectorAll('.pm-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        selectedPayMethod = tab.dataset.pm;
+        document.querySelectorAll('.pm-tab').forEach(t => {
+          t.className = t === tab
+            ? 'pm-tab rounded-lg border border-[#E85A1C] bg-[#E85A1C]/20 py-2 text-[11px] font-semibold text-white'
+            : 'pm-tab rounded-lg border border-white/15 bg-white/5 py-2 text-[11px] font-medium text-stone-300';
+        });
+        ['upi', 'card', 'netbanking', 'cod'].forEach(m => {
+          document.getElementById(`pm-panel-${m}`).classList.toggle('hidden', m !== selectedPayMethod);
+        });
+        updatePayButtonLabel();
+      });
+    });
+
+    document.querySelectorAll('.upi-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const handle = chip.textContent.toLowerCase();
+        document.getElementById('pay-upi-id').value = `builder@${handle}`;
+      });
+    });
+
+    function completeReservation(methodLabel, txnId) {
+      const item = listings.find(x => x.id === activeListingId);
+      if (!item) return null;
       const pin = 'MM-' + Math.floor(1000 + Math.random() * 9000);
-      buyerReservations.unshift({ title: item.title, loc: item.loc, qty: item.qty, price: item.price, pin });
+      buyerReservations.unshift({ title: item.title, loc: item.loc, qty: item.qty, price: item.price, pin, methodLabel, txnId });
       renderReservations();
       const msg = document.getElementById('reserve-msg');
-      msg.textContent = `Order confirmed! Pickup pin #${pin} saved to your Reservations.`;
+      msg.textContent = `Paid & confirmed (${txnId})! Pickup pin #${pin} saved to Reservations.`;
       msg.classList.remove('hidden');
+      return { item, pin };
     }
+
+    document.getElementById('payment-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('pay-checkout-body').classList.add('hidden');
+      document.getElementById('pay-processing').classList.remove('hidden');
+      const methodMap = {
+        upi: `UPI (${document.getElementById('pay-upi-id').value.trim() || 'UPI'})`,
+        card: 'Card (•••• 8842)',
+        netbanking: document.getElementById('pay-bank').value,
+        cod: 'Pay at Site Pickup'
+      };
+      const txnId = selectedPayMethod === 'cod' ? 'SITE-COD-' + Math.floor(1000 + Math.random() * 9000) : 'TXN-MM-' + Math.floor(100000 + Math.random() * 900000);
+      const amountLabel = selectedPayMethod === 'cod' ? '₹0 Due Now' : (selectedPayType === 'token' ? '₹500 Token Paid' : 'Escrow Paid');
+
+      setTimeout(() => {
+        const res = completeReservation(`${methodMap[selectedPayMethod]} • ${amountLabel}`, txnId);
+        document.getElementById('pay-processing').classList.add('hidden');
+        if (res) {
+          document.getElementById('pay-receipt-title').textContent = res.item.title;
+          document.getElementById('pay-receipt-meta').textContent = `${res.item.loc} • ${amountLabel}`;
+          document.getElementById('pay-receipt-txn').textContent = txnId;
+          document.getElementById('pay-receipt-pin').textContent = '#' + res.pin;
+          document.getElementById('pay-receipt-method').textContent = methodMap[selectedPayMethod];
+        }
+        document.getElementById('pay-success').classList.remove('hidden');
+      }, 950);
+    });
+
+    document.getElementById('pay-done-btn').addEventListener('click', () => {
+      closePaymentModal();
+      switchView('view-buyer-orders');
+    });
 
     document.getElementById('reserve-btn').addEventListener('click', () => {
       if (!isLoggedIn) {
         openAuthModal('buyer', 'Login required to buy & reserve this lot', 'reserve');
         return;
       }
-      completeReservation();
+      openPaymentModal();
     });
 
     function renderReservations() {
@@ -913,12 +1207,13 @@
         return;
       }
       list.innerHTML = buyerReservations.map(r => `
-        <div class="rounded-xl border border-stone-200 bg-white/80 p-4 flex items-center justify-between">
+        <div class="rounded-xl border border-stone-200 bg-white/80 p-4 flex items-center justify-between gap-3">
           <div>
             <div class="text-sm font-semibold text-[#141414]">${r.title}</div>
             <div class="text-xs text-stone-500">${r.loc} • ${r.qty}</div>
+            ${r.txnId ? `<div class="text-[10px] font-medium text-emerald-700 mt-0.5">${r.methodLabel} • ${r.txnId}</div>` : ''}
           </div>
-          <div class="text-right">
+          <div class="text-right shrink-0">
             <div class="text-xs font-bold text-[#E85A1C]">Pin #${r.pin}</div>
             <div class="text-xs font-semibold text-[#141414]">${r.price}</div>
           </div>
@@ -952,7 +1247,7 @@
 
     bLocInput.addEventListener('focus', () => showBuyerDropdown(bLocInput.value));
     bLocInput.addEventListener('input', (e) => {
-      selectedLocation = e.target.value.trim() || 'Belagavi — Tilakwadi';
+      selectedLocation = e.target.value.trim() || 'Bengaluru — Indiranagar';
       showBuyerDropdown(e.target.value);
       document.getElementById('header-loc-text').textContent = selectedLocation;
           document.getElementById('mobile-loc-text').textContent = selectedLocation;
@@ -1091,7 +1386,7 @@
 
     document.getElementById('sell-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const itemLoc = sellLocSelect.value || 'Belagavi — Tilakwadi';
+      const itemLoc = sellLocSelect.value || 'Bengaluru — Indiranagar';
       const newItem = {
         id: 'u-' + Date.now(), loc: itemLoc, dist: '0.2 km',
         cat: document.getElementById('sell-cat').value,
@@ -1099,7 +1394,7 @@
         qty: document.getElementById('sell-qty').value.trim(),
         price: document.getElementById('sell-price').value.trim(),
         save: 'AI Verified Listing', cond: document.getElementById('sell-cond').value,
-        seller: 'Verified Seller', desc: `Uploaded surplus lot in ${itemLoc}.`, photo: uploadedPhotoDataUrl
+        seller: currentUserName || 'Verified Seller', desc: `Uploaded surplus lot in ${itemLoc}.`, photo: uploadedPhotoDataUrl
       };
       listings.unshift(newItem);
       sellerOwnListings.unshift(newItem);
@@ -1116,7 +1411,7 @@
     });
 
     // =========================================================================
-    // 6. THREE.JS 3D CONSTRUCTION MATERIAL YARD (Background Animation Intact)
+    // 6. THREE.JS 3D WIREFRAME-TO-SUNLIT CONSTRUCTION YARD + SWIPE NAVIGATION
     // =========================================================================
     const canvas = document.getElementById('spatial-canvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -1127,22 +1422,23 @@
     scene.background = new THREE.Color(0x0d0d0d);
     scene.fog = new THREE.FogExp2(0x0d0d0d, 0.022);
     const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 140);
-    camera.position.set(11, 5.2, 14);
+    camera.position.set(11.5, 5.0, 14.5);
 
-    scene.add(new THREE.AmbientLight(0xfff5e8, 0.48));
-    const sun = new THREE.DirectionalLight(0xffdfb8, 1.35);
+    scene.add(new THREE.AmbientLight(0xfff5e8, 0.52));
+    const sun = new THREE.DirectionalLight(0xffdfb8, 1.38);
     sun.position.set(14, 20, 12);
     scene.add(sun);
 
     const yardGroup = new THREE.Group();
     scene.add(yardGroup);
 
-    const wireMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4 });
-    const orangeWire = new THREE.LineBasicMaterial({ color: 0xe85a1c, transparent: true, opacity: 0.8 });
+    const wireMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.44 });
+    const orangeWire = new THREE.LineBasicMaterial({ color: 0xe85a1c, transparent: true, opacity: 0.85 });
     const concreteMat = new THREE.MeshStandardMaterial({ color: 0xe8e2d7, roughness: 0.9, transparent: true, opacity: 0 });
     const brickMat = new THREE.MeshStandardMaterial({ color: 0xe85a1c, roughness: 0.65, transparent: true, opacity: 0 });
     const steelMat = new THREE.MeshStandardMaterial({ color: 0x3b3b3b, metalness: 0.45, roughness: 0.5, transparent: true, opacity: 0 });
     const woodMat = new THREE.MeshStandardMaterial({ color: 0xc8a97e, roughness: 0.8, transparent: true, opacity: 0 });
+    const copperMat = new THREE.MeshStandardMaterial({ color: 0xe85a1c, metalness: 0.78, roughness: 0.28, transparent: true, opacity: 0 });
 
     function addYardBox(w, h, d, x, y, z, mat, isOrange = false) {
       const geo = new THREE.BoxGeometry(w, h, d);
@@ -1154,24 +1450,32 @@
       yardGroup.add(line);
     }
 
+    // Concrete slab + precision architectural grid
     addYardBox(28, 0.25, 22, 0, -0.12, 0, concreteMat);
     const grid = new THREE.GridHelper(28, 28, 0x444444, 0x242424);
     grid.position.y = 0.02;
     yardGroup.add(grid);
 
+    // Steel structural warehouse portal frames
     for (let z = -8; z <= 8; z += 5.5) {
       addYardBox(0.35, 8.5, 0.35, -10, 4.25, z, steelMat);
       addYardBox(0.35, 8.5, 0.35, 10, 4.25, z, steelMat);
       addYardBox(20.4, 0.4, 0.35, 0, 8.5, z, steelMat);
     }
+
+    // Timber & terracotta brick pallets
     for (let p = 0; p < 3; p++) {
       addYardBox(2.4, 0.18, 1.8, -5.5 + p * 3.0, 0.1, -3.5, woodMat);
       addYardBox(2.2, 1.35, 1.6, -5.5 + p * 3.0, 0.86, -3.5, brickMat, p === 1);
     }
+
+    // Cement bag stacks
     for (let row = 0; row < 4; row++) {
       addYardBox(2.5, 0.32, 1.7, -1.0, 0.2 + row * 0.34, 2.2, concreteMat);
       addYardBox(2.5, 0.32, 1.7, 2.0, 0.2 + row * 0.34, 2.2, concreteMat);
     }
+
+    // TMT Steel rebar rack
     addYardBox(0.25, 2.6, 5.5, 6.2, 1.3, 0.5, steelMat);
     for (let r = 0; r < 5; r++) {
       const cylGeo = new THREE.CylinderGeometry(0.11, 0.11, 6.5, 10);
@@ -1184,6 +1488,38 @@
       yardGroup.add(barWire);
     }
 
+    // Suspended Concrete & Brick Core Monolith with Copper Tension Cables inside the Yard
+    const monolith = new THREE.Group();
+    monolith.position.set(0.5, 5.1, -1.2);
+    yardGroup.add(monolith);
+    [
+      [1.5, 1.5, 1.5, -0.35, 0.25, 0.2, concreteMat, false],
+      [1.3, 1.4, 1.3, 0.45, -0.25, -0.15, steelMat, false],
+      [0.95, 0.95, 0.95, 0.05, 0.05, 0.05, brickMat, true]
+    ].forEach(([w, h, d, x, y, z, mat, isOrg]) => {
+      const g = new THREE.BoxGeometry(w, h, d);
+      const m = new THREE.Mesh(g, mat);
+      m.position.set(x, y, z);
+      monolith.add(m);
+      const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), isOrg ? orangeWire : wireMat);
+      l.position.set(x, y, z);
+      monolith.add(l);
+    });
+    [[-9, 8.5, -7], [9, 8.5, -7], [9, 8.5, 5], [-9, 8.5, 5]].forEach(pt => {
+      const start = new THREE.Vector3(0.5, 5.1, -1.2);
+      const end = new THREE.Vector3(pt[0], pt[1], pt[2]);
+      const dir = new THREE.Vector3().subVectors(end, start);
+      const cGeo = new THREE.CylinderGeometry(0.04, 0.04, dir.length(), 8);
+      const cMesh = new THREE.Mesh(cGeo, copperMat);
+      cMesh.position.copy(start).addScaledVector(dir, 0.5);
+      cMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      yardGroup.add(cMesh);
+      const cWire = new THREE.LineSegments(new THREE.EdgesGeometry(cGeo), orangeWire);
+      cWire.position.copy(cMesh.position);
+      cWire.quaternion.copy(cMesh.quaternion);
+      yardGroup.add(cWire);
+    });
+
     const pCount = 550;
     const pGeo = new THREE.BufferGeometry();
     const pPos = new Float32Array(pCount * 3);
@@ -1193,33 +1529,35 @@
       pPos[i * 3 + 2] = (Math.random() - 0.5) * 20;
     }
     pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0xe85a1c, size: 0.09, transparent: true, opacity: 0.8 });
+    const pMat = new THREE.PointsMaterial({ color: 0xe85a1c, size: 0.09, transparent: true, opacity: 0.85 });
     const particles = new THREE.Points(pGeo, pMat);
     scene.add(particles);
 
     const CAMERA_STATES = [
-      { pos: [11.5, 5.0, 14.5], look: [0, 2.8, 0], bg: new THREE.Color(0x0d0d0d), solid: 0.0, wire: 0.44, p: 0.85, dark: true },
-      { pos: [-2.5, 4.2, 11.5], look: [-1.0, 1.4, -1.0], bg: new THREE.Color(0xf2ede4), solid: 0.94, wire: 0.12, p: 0.18, dark: false },
-      { pos: [9.5, 4.0, 8.5], look: [3.5, 1.5, 0.5], bg: new THREE.Color(0xefe8dc), solid: 0.94, wire: 0.12, p: 0.15, dark: false },
-      { pos: [0.0, 7.5, 15.0], look: [0, 2.2, 0], bg: new THREE.Color(0xf4efe6), solid: 0.94, wire: 0.10, p: 0.12, dark: false }
+      { pos: [11.5, 5.0, 14.5], look: [0, 3.0, 0], bg: new THREE.Color(0x0d0d0d), solid: 0.0, wire: 0.45, p: 0.85, dark: true },
+      { pos: [-2.8, 4.3, 11.8], look: [-0.8, 1.8, -1.0], bg: new THREE.Color(0xf2ede4), solid: 0.95, wire: 0.14, p: 0.18, dark: false },
+      { pos: [9.5, 4.2, 8.6], look: [3.2, 2.0, 0.5], bg: new THREE.Color(0xefe8dc), solid: 0.95, wire: 0.14, p: 0.15, dark: false },
+      { pos: [0.0, 7.8, 15.2], look: [0, 2.6, 0], bg: new THREE.Color(0xf4efe6), solid: 0.95, wire: 0.12, p: 0.12, dark: false }
     ];
 
-    const lookVec = new THREE.Vector3(0, 2.8, 0);
+    const lookVec = new THREE.Vector3(0, 3.0, 0);
     let mx = 0, my = 0;
     window.addEventListener('mousemove', (e) => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 0.85;
-      my = (e.clientY / window.innerHeight - 0.5) * 0.45;
+      mx = (e.clientX / window.innerWidth - 0.5) * 0.95;
+      my = (e.clientY / window.innerHeight - 0.5) * 0.48;
     }, { passive: true });
 
+    let tClock = 0;
     function animate() {
       requestAnimationFrame(animate);
+      tClock += 0.015;
       const st = CAMERA_STATES[getCameraIndexForView(currentViewId)];
-      camera.position.x += (st.pos[0] + mx - camera.position.x) * 0.05;
-      camera.position.y += (st.pos[1] - my - camera.position.y) * 0.05;
-      camera.position.z += (st.pos[2] - camera.position.z) * 0.05;
-      lookVec.x += (st.look[0] - lookVec.x) * 0.05;
-      lookVec.y += (st.look[1] - lookVec.y) * 0.05;
-      lookVec.z += (st.look[2] - lookVec.z) * 0.05;
+      camera.position.x += (st.pos[0] + mx - camera.position.x) * 0.055;
+      camera.position.y += (st.pos[1] - my - camera.position.y) * 0.055;
+      camera.position.z += (st.pos[2] - camera.position.z) * 0.055;
+      lookVec.x += (st.look[0] - lookVec.x) * 0.055;
+      lookVec.y += (st.look[1] - lookVec.y) * 0.055;
+      lookVec.z += (st.look[2] - lookVec.z) * 0.055;
       camera.lookAt(lookVec);
 
       scene.background.lerp(st.bg, 0.06);
@@ -1228,17 +1566,20 @@
       brickMat.opacity += (st.solid - brickMat.opacity) * 0.06;
       steelMat.opacity += (st.solid - steelMat.opacity) * 0.06;
       woodMat.opacity += (st.solid - woodMat.opacity) * 0.06;
+      copperMat.opacity += (st.solid - copperMat.opacity) * 0.06;
       wireMat.opacity += (st.wire - wireMat.opacity) * 0.06;
       pMat.opacity += (st.p - pMat.opacity) * 0.06;
 
-      particles.rotation.y += 0.0006;
+      monolith.rotation.y += 0.005;
+      monolith.position.y = 5.1 + Math.sin(tClock) * 0.25;
+      particles.rotation.y += 0.0007;
       renderer.render(scene, camera);
     }
     animate();
 
     let lastWheelTime = 0;
     window.addEventListener('wheel', (e) => {
-      if (!authModal.classList.contains('hidden')) return;
+      if (!authModal.classList.contains('hidden') || !paymentModal.classList.contains('hidden')) return;
       const scrollable = e.target.closest('#listings-feed, #buyer-loc-dropdown, .overflow-y-auto');
       if (scrollable && scrollable.scrollHeight > scrollable.clientHeight + 2) {
         const atTop = scrollable.scrollTop <= 0 && e.deltaY < 0;
@@ -1253,6 +1594,44 @@
         const idx = views.findIndex(v => v.id === currentViewId);
         if (e.deltaY > 0 && idx < views.length - 1) switchView(views[idx + 1].id);
         else if (e.deltaY < 0 && idx > 0) switchView(views[idx - 1].id);
+      }
+    }, { passive: true });
+
+    // Mobile Touch Swipe Navigation (Horizontal swipe or Vertical edge swipe changes 3D scene + view)
+    let touchStartX = 0, touchStartY = 0, touchTargetEl = null;
+    window.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchTargetEl = e.target;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (!authModal.classList.contains('hidden') || !paymentModal.classList.contains('hidden')) return;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      if (touchTargetEl && touchTargetEl.closest('#yard-cats, #bottom-dock, #buyer-loc-dropdown')) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const views = getActiveViewsList();
+      const idx = views.findIndex(v => v.id === currentViewId);
+
+      // Horizontal swipe
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && idx < views.length - 1) switchView(views[idx + 1].id);
+        else if (dx > 0 && idx > 0) switchView(views[idx - 1].id);
+        return;
+      }
+
+      // Vertical edge swipe when panel is at top or bottom
+      if (Math.abs(dy) > 75 && Math.abs(dy) > Math.abs(dx) * 1.4) {
+        const panel = touchTargetEl ? touchTargetEl.closest('.scene-panel') : null;
+        if (panel && panel.scrollHeight > panel.clientHeight + 4) {
+          const atTop = panel.scrollTop <= 2 && dy > 0;
+          const atBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 4 && dy < 0;
+          if (!atTop && !atBottom) return;
+        }
+        if (dy < 0 && idx < views.length - 1) switchView(views[idx + 1].id);
+        else if (dy > 0 && idx > 0) switchView(views[idx - 1].id);
       }
     }, { passive: true });
 
